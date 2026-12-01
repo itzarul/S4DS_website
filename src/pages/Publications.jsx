@@ -8,21 +8,6 @@ import {
   ChevronLeft
 } from "lucide-react";
 
-// Corner brackets component from Team.jsx
-function CornerBrackets({
-  className = "border-[#3585f6]",
-  size = "w-3.5 h-3.5",
-}) {
-  return (
-    <>
-      <span className={`absolute -top-1 -left-1 border-t-4 border-l-4 ${className} ${size}`} />
-      <span className={`absolute -top-1 -right-1 border-t-4 border-r-4 ${className} ${size}`} />
-      <span className={`absolute -bottom-1 -left-1 border-b-4 border-l-4 ${className} ${size}`} />
-      <span className={`absolute -bottom-1 -right-1 border-b-4 border-r-4 ${className} ${size}`} />
-    </>
-  );
-}
-
 const EASE = [0.22, 1, 0.36, 1];
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -95,7 +80,7 @@ const bulletinSections = [
     id: "analytrix",
     title: "Analytrix 2026",
     author: "Flagship Event",
-    role: "Hackathon",
+    role: "Datathon",
     images: [
       "/bulletin_images/img_7_67.jpeg",
       "/bulletin_images/img_7_68.jpeg",
@@ -104,7 +89,7 @@ const bulletinSections = [
       "/bulletin_images/img_7_71.jpeg",
       "/bulletin_images/img_7_72.png"
     ],
-    excerpt: "Analytrix 2026 served as a premier platform for students to transition from theoretical modeling to practical, high-stakes problem solving. The event kicked off with a high-intensity Datathon, a grueling seven-hour data-oriented hackathon that saw over 20 teams and 80 participants battling to solve complex datasets. This was followed by the Data Conclave, an immersive session dedicated to the latest advancements in Data Analytics where industry experts provided invaluable career guidance on domain-specific feature engineering.",
+    excerpt: "Analytrix 2026 served as a premier platform for students to transition from theoretical modeling to practical, high-stakes problem solving. The event kicked off with a high-intensity seven-hour Datathon that saw over 20 teams and 80 participants battling to solve complex datasets. This was followed by the Data Conclave, an immersive session dedicated to the latest advancements in Data Analytics where industry experts provided invaluable career guidance on domain-specific feature engineering.",
   },
   {
     id: "alumni-connect",
@@ -325,7 +310,7 @@ export default function Publications() {
   }, [selectedImages]);
 
   return (
-    <div className="min-h-screen bg-[#000000] text-slate-100 pt-24 pb-24 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#000000] text-slate-100 pt-28 pb-24 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden">
       {/* Background and Overlays */}
       <div className="fixed inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0 opacity-85" style={{ backgroundImage: "url('/team/background.jpeg')" }} />
       <div className="fixed inset-0 bg-[#000000]/50 pointer-events-none z-0" />
@@ -334,31 +319,8 @@ export default function Publications() {
       
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Harsh Hero Banner */}
+        {/* Hero Banner */}
         <div className="text-center mb-16 sm:mb-20">
-          <motion.div variants={fadeUp} initial="hidden" animate="show" className="flex items-center justify-center gap-2 sm:gap-4 max-w-2xl mx-auto mb-8 px-4">
-            <div className="flex-1 flex items-center justify-end relative h-4">
-              <div className="h-[1px] bg-[#3585f6] w-full relative">
-                <span className="absolute -left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6]" />
-              </div>
-            </div>
-
-            <div className="relative px-5 py-2 bg-[#000000] border border-[#3585f6] shadow-[0_0_15px_rgba(53,133,246,0.35)] shrink-0">
-              <CornerBrackets />
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
-                <span className="text-white font-semibold">S4DS_PUSH // PUBLISH CENTER</span>
-                <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
-              </div>
-            </div>
-
-            <div className="flex-1 flex items-center justify-start relative h-4">
-              <div className="h-[1px] bg-[#3585f6] w-full relative">
-                <span className="absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6]" />
-              </div>
-            </div>
-          </motion.div>
-
           <motion.div variants={staggerContainer} initial="hidden" animate="show" className="my-6">
             <motion.h1 variants={fadeUp} className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl team-display font-black text-white tracking-tight uppercase drop-shadow-[0_5px_0px_#002a76] filter drop-shadow-[0_0_30px_rgba(53,133,246,0.35)]">
               PUBLICATIONS
@@ -396,22 +358,20 @@ export default function Publications() {
             <div className="relative p-[1.5px] shadow-[0_0_25px_rgba(53,133,246,0.35)]" style={{ clipPath: "polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px)", background: "#3585f6" }}>
               <div className="relative bg-[#000000] px-6 py-5 sm:px-12 sm:py-6 text-center" style={{ clipPath: "polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px)" }}>
                 
-                <p className="team-body font-light text-xs sm:text-sm text-slate-200 uppercase tracking-widest leading-relaxed">
-                  OFFICIAL RESEARCH &amp; EDITORIAL JOURNAL OF S4DS TCET.
-                  <br />
-                  BULLETIN EVEN SEMESTER RELEASED.
+                <p className="font-pixel text-[10px] sm:text-xs md:text-[13px] text-white uppercase tracking-wider leading-loose drop-shadow-[2px_2px_0_#012f7c]">
+                  OFFICIAL PUBLICATION &amp; EDITORIAL JOURNAL OF S4DS TCET.
                 </p>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Level 1: Articles */}
+        {/* Articles */}
         <section className="my-20">
           <motion.div variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }} className="flex items-center gap-4 mb-10">
             <motion.div variants={scaleIn} className="h-3.5 w-3.5 bg-[#3585f6] shadow-[0_0_8px_#3585f6]" />
             <motion.h2 variants={slideInLeft} className="team-display text-lg sm:text-xl font-bold text-white uppercase tracking-widest px-6 py-2 bg-[#000000] border-2 border-[#3585f6] shadow-[0_0_20px_rgba(53,133,246,0.3)]">
-              [ LEVEL 1 // BULLETIN ARTICLES ]
+              BULLETIN ARTICLES
             </motion.h2>
             <motion.div variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.6, ease: EASE } } }} style={{ originX: 0 }} className="flex-1 h-1 bg-[repeating-linear-gradient(90deg,#012f7c,#012f7c_8px,transparent_8px,transparent_16px)]" />
           </motion.div>
