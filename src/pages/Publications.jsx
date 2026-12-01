@@ -71,6 +71,27 @@ const detailVariants = {
 // Bulletin articles for the Publications page
 const bulletinSections = [
   {
+    id: "zephyr-2026",
+    title: "Zephyr 2026",
+    author: "TCET Annual Fest",
+    role: "Festival",
+    images: [
+      "/bulletin_images/zephyr_2026_1.jpeg",
+      "/bulletin_images/zephyr_2026_2.jpeg",
+      "/bulletin_images/zephyr_2026_3.jpeg",
+      "/bulletin_images/zephyr_2026_4.jpeg",
+      "/bulletin_images/zephyr_2026_5.jpeg",
+      "/bulletin_images/zephyr_2026_6.jpeg",
+      "/bulletin_images/zephyr_2026_7.jpeg",
+      "/bulletin_images/zephyr_2026_8.jpeg",
+      "/bulletin_images/zephyr_2026_9.jpeg",
+      "/bulletin_images/zephyr_2026_10.jpeg",
+      "/bulletin_images/zephyr_2026_11.jpeg",
+      "/bulletin_images/zephyr_2026_12.jpeg"
+    ],
+    excerpt: "ZEPHYR 2026 was TCET's flagship annual technical festival, held from 29 September to 1 October 2026 under the TCET Student Development and Welfare Association (TSDW). The festival brought together 13 professional chapters and featured various technical competitions and innovation-focused activities. The Society for Data Science (S4DS), TCET, contributed as one of the participating professional chapters, representing the AI and Data Science community and being part of the collaborative technical festival ecosystem. The event provided students with opportunities for technical exploration, collaboration, creativity and innovation.",
+  },
+  {
     id: "analytrix",
     title: "Analytrix 2026",
     author: "Flagship Event",
@@ -116,7 +137,6 @@ const bulletinSections = [
 ];
 
 const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
-  const titleParts = article.title.split(" ");
   const [localIndex, setLocalIndex] = useState(0);
 
   useEffect(() => {
@@ -178,12 +198,8 @@ const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
             <div>
               {/* Removed volume bars as per request */}
 
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-blackletter font-normal capitalize leading-[1.1] tracking-wide text-white mb-4 group-hover:text-blue-50 transition-colors duration-500 drop-shadow-md">
-                {titleParts.map((part, i) => (
-                  <React.Fragment key={i}>
-                    {part.toLowerCase()}{" "}
-                  </React.Fragment>
-                ))}
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-editorial font-medium leading-[1.1] tracking-tight text-white mb-4 group-hover:text-blue-50 transition-colors duration-500 drop-shadow-md">
+                {article.title}
               </h2>
 
               <motion.div variants={detailVariants} className="flex items-center mb-4 pt-1 card-detail">

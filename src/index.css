@@ -46,8 +46,9 @@
 }
 
 /* Custom Font Typography Utility Classes */
-.font-blackletter {
-  font-family: 'Cloister Black', 'Old English Text MT', 'Chomsky', 'UnifrakturMaguntia', serif !important;
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif !important;
+  font-optical-sizing: auto;
 }
 
 .font-heading {
