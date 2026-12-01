@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -20,7 +20,9 @@ export default function MainLayout({ children }) {
 
       {/* Main Page Body */}
       <main className="flex-1 relative z-10">
-        {children || <Outlet />}
+        <Suspense fallback={<div className="min-h-screen" />}>
+          {children || <Outlet />}
+        </Suspense>
       </main>
 
       {/* Footer */}

@@ -1,17 +1,12 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ChevronDown,
-  Globe,
   ArrowUpRight,
-  BookOpen,
-  FileCheck,
   X,
   ChevronRight,
   ChevronLeft
 } from "lucide-react";
-import ThreeDLogo from "../components/ThreeDLogo";
 
 // Corner brackets component from Team.jsx
 function CornerBrackets({
@@ -73,72 +68,50 @@ const detailVariants = {
   },
 };
 
-// Data extracted from the PDF bulletin
+// Bulletin articles for the Publications page
 const bulletinSections = [
-  {
-    id: "event-highlights",
-    title: "Event Highlights",
-    author: "Odd Semester",
-    role: "Recap",
-    images: [
-      "/bulletin_images/img_6_54.png", 
-      "/bulletin_images/img_6_55.png", 
-      "/bulletin_images/img_6_56.png", 
-      "/bulletin_images/img_6_64.png",
-      "/bulletin_images/img_6_65.png"
-    ],
-    excerpt: "A spectacular showcase of the Odd Semester events that bridged technical skills with real-world networking. Highlights include 'Alumni Connect' where past graduates shared industry journeys, the vibrant 'Zephyr' data science expo, a strategic 'FinTech Webinar' merging finance with machine learning, and the intense 'Mind Benders - Nexus Ideathon' challenging students to build scalable and visionary AI models within tight deadlines.",
-  },
   {
     id: "analytrix",
     title: "Analytrix 2026",
     author: "Flagship Event",
     role: "Hackathon",
     images: [
-      "/bulletin_images/img_7_67.jpeg", 
-      "/bulletin_images/img_7_68.jpeg", 
-      "/bulletin_images/img_7_69.jpeg", 
-      "/bulletin_images/img_7_70.jpeg", 
-      "/bulletin_images/img_7_71.jpeg", 
+      "/bulletin_images/img_7_67.jpeg",
+      "/bulletin_images/img_7_68.jpeg",
+      "/bulletin_images/img_7_69.jpeg",
+      "/bulletin_images/img_7_70.jpeg",
+      "/bulletin_images/img_7_71.jpeg",
       "/bulletin_images/img_7_72.png"
     ],
     excerpt: "Analytrix 2026 served as a premier platform for students to transition from theoretical modeling to practical, high-stakes problem solving. The event kicked off with a high-intensity Datathon, a grueling seven-hour data-oriented hackathon that saw over 20 teams and 80 participants battling to solve complex datasets. This was followed by the Data Conclave, an immersive session dedicated to the latest advancements in Data Analytics where industry experts provided invaluable career guidance on domain-specific feature engineering.",
   },
   {
-    id: "outreach",
-    title: "Outreach Event",
-    author: "RBK School",
-    role: "Initiative",
+    id: "alumni-connect",
+    title: "Alumni Connect",
+    author: "TCET Initiative",
+    role: "Mentorship",
     images: [
-      "/bulletin_images/img_8_76.jpeg", 
-      "/bulletin_images/img_8_77.jpeg", 
-      "/bulletin_images/img_8_80.jpeg"
+      "/bulletin_images/img_6_57.jpeg",
+      "/bulletin_images/img_6_58.jpeg"
     ],
-    excerpt: "Designed to demystify complex technological shifts, the outreach initiative 'Beyond ChatGPT: Exploring the Future of AI & Data Science' was conducted for 12th-standard students at RBK School. The session encouraged students to become future AI producers rather than just consumers by converting difficult technology changes into understandable, powerful ideas, turning early tech hesitation into true academic confidence.",
+    excerpt: "TCET Alumni Connect is an initiative of Thakur College of Engineering and Technology, Kandivali, that strengthens the relationship between the institution, its graduates and current students. It provides a platform for alumni interaction, career guidance, mentorship, industry exposure and professional networking. Through alumni meets and engagement activities, the initiative encourages graduates to share their experiences, support juniors and contribute to the continued growth of the institution.",
   },
   {
-    id: "local-iv",
-    title: "Local IV",
-    author: "Industrial Visit",
-    role: "Experience",
+    id: "clash-of-prompts",
+    title: "Clash of Prompts",
+    author: "S4DS TCET",
+    role: "Competition",
     images: [
-      "/bulletin_images/img_9_84.jpeg", 
-      "/bulletin_images/img_9_85.jpeg", 
-      "/bulletin_images/img_9_86.jpeg"
+      "/bulletin_images/clash_prompts_7.jpg",
+      "/bulletin_images/clash_prompts_6.jpg",
+      "/bulletin_images/clash_prompts_3.jpg",
+      "/bulletin_images/clash_prompts_4.jpg",
+      "/bulletin_images/clash_prompts_1.jpg",
+      "/bulletin_images/clash_prompts_8.jpg",
+      "/bulletin_images/clash_prompts_5.jpg",
+      "/bulletin_images/clash_prompts_2.jpg"
     ],
-    excerpt: "The Local Industrial Visit provides an immersive experience acting as a crucial link between academic learning and practical industrial practices. Third-year AI&DS students visited Reliance Corporate Park gaining firsthand exposure to large-scale infrastructure. This was followed by an insightful visit to Vervali Systems Pvt. Ltd., venturing beyond traditional textbooks into vibrant business settings where creativity and software engineering flourish across the whole lifecycle of product development.",
-  },
-  {
-    id: "technical-seminar",
-    title: "Technical Seminar",
-    author: "Mind Benders",
-    role: "Seminar",
-    images: [
-      "/bulletin_images/img_10_90.png", 
-      "/bulletin_images/img_10_91.png", 
-      "/bulletin_images/img_10_92.png"
-    ],
-    excerpt: "The AI Club–Mind Benders, in collaboration with IIC-TCET, organized a pivotal technical seminar themed 'Human Capital Enhancement for an AI-Ready Workforce'. Led by industry expert Mr. Dishant Gandhi, the session immersed participants in the practicalities of the modern tech landscape, providing a deep dive into Generative AI and Conversational AI to align student competencies with the national vision of Atmanirbhar Bharat.",
+    excerpt: "Clash of Prompts is a prompt engineering competition organised by the Society for Data Science (S4DS) at Thakur College of Engineering and Technology (TCET), Kandivali. The event brings together students to participate in engaging prompt-based challenges that test their creativity, logical thinking and problem-solving abilities. With the theme of the ultimate prompt engineering battle, participants transform ideas into effective prompts and explore their possibilities. The event provides an exciting learning experience filled with challenges, teamwork, creativity and innovation.",
   }
 ];
 
@@ -229,7 +202,7 @@ const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
           <div className="w-full sm:w-[200px] md:w-[260px] bg-gradient-to-b from-[#010a1c]/80 to-[#000000]/90 border border-[#3585f6]/10 group-hover:border-[#3585f6]/40 transition-all duration-500 p-2 rounded-xl flex flex-col relative shrink-0 h-fit mt-4 sm:mt-0 sm:ml-4 shadow-inner group-hover:shadow-[0_0_25px_rgba(53,133,246,0.15)]">
             <div 
               className="relative w-full h-[220px] sm:h-[200px] md:h-[260px] overflow-hidden bg-[#000000] border border-[#012f7c]/30 rounded-lg cursor-pointer group/img transition-colors duration-500 group-hover:border-[#3585f6]/60"
-              onClick={() => onImageClick(article.images, localIndex)}
+              onClick={() => onImageClick(article.images, localIndex, article.title)}
             >
               <AnimatePresence>
                 <motion.img
@@ -244,6 +217,11 @@ const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
                 />
               </AnimatePresence>
               <div className="absolute inset-0 bg-[#012f7c]/10 mix-blend-overlay pointer-events-none group-hover/img:bg-transparent transition-colors duration-700"></div>
+              {article.images.length > 1 && (
+                <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#020817]/80 backdrop-blur-md border border-[#3585f6]/30 text-[10px] font-mono font-semibold text-zinc-200 pointer-events-none">
+                  {localIndex + 1} / {article.images.length}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -253,10 +231,14 @@ const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
           <div className="flex items-center text-[10px] sm:text-[11px] text-zinc-400 font-semibold tracking-widest uppercase">
             <span>2025–26 ACADEMIC YEAR</span>
           </div>
-          <div className="flex items-center gap-2 group/btn cursor-pointer">
-            <span className="text-[10px] sm:text-[11px] text-white font-bold uppercase tracking-widest group-hover:text-[#3585f6] transition-colors duration-300">READ PUBLICATION</span>
-            <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#3585f6] transition-colors duration-300" />
-          </div>
+          <button
+            type="button"
+            onClick={() => onImageClick(article.images, localIndex, article.title)}
+            className="flex items-center gap-2 group/btn cursor-pointer"
+          >
+            <span className="text-[10px] sm:text-[11px] text-white font-bold uppercase tracking-widest group-hover/btn:text-[#3585f6] transition-colors duration-300">READ PUBLICATION</span>
+            <ArrowUpRight className="w-4 h-4 text-white group-hover/btn:text-[#3585f6] transition-colors duration-300" />
+          </button>
         </motion.div>
       </div>
     </motion.div>
@@ -265,17 +247,28 @@ const ArticleCard = React.memo(function ArticleCard({ article, onImageClick }) {
 
 export default function Publications() {
   const [selectedImages, setSelectedImages] = useState(null);
+  const [selectedTitle, setSelectedTitle] = useState("");
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
 
-  const openCarousel = (images, startIndex = 0) => {
+  const openCarousel = (images, startIndex = 0, title = "") => {
     if (images && images.length > 0) {
       setSelectedImages(images);
+      setSelectedTitle(title);
       setCurrentImgIndex(startIndex);
     }
   };
-  const closeCarousel = () => setSelectedImages(null);
-  const nextImg = (e) => { e.stopPropagation(); setCurrentImgIndex((i) => (i + 1) % selectedImages.length); };
-  const prevImg = (e) => { e.stopPropagation(); setCurrentImgIndex((i) => (i - 1 + selectedImages.length) % selectedImages.length); };
+  const closeCarousel = () => {
+    setSelectedImages(null);
+    setSelectedTitle("");
+  };
+  const nextImg = (e) => {
+    e.stopPropagation();
+    setCurrentImgIndex((i) => (i + 1) % selectedImages.length);
+  };
+  const prevImg = (e) => {
+    e.stopPropagation();
+    setCurrentImgIndex((i) => (i - 1 + selectedImages.length) % selectedImages.length);
+  };
 
   useEffect(() => {
     let interval;
@@ -290,13 +283,28 @@ export default function Publications() {
   }, [selectedImages, currentImgIndex]);
 
   useEffect(() => {
+    if (!selectedImages) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        closeCarousel();
+      } else if (e.key === "ArrowRight" && selectedImages.length > 1) {
+        setCurrentImgIndex((i) => (i + 1) % selectedImages.length);
+      } else if (e.key === "ArrowLeft" && selectedImages.length > 1) {
+        setCurrentImgIndex((i) => (i - 1 + selectedImages.length) % selectedImages.length);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImages]);
+
+  useEffect(() => {
     if (selectedImages) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     };
   }, [selectedImages]);
 
@@ -305,7 +313,6 @@ export default function Publications() {
       {/* Background and Overlays */}
       <div className="fixed inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0 opacity-85" style={{ backgroundImage: "url('/team/background.jpeg')" }} />
       <div className="fixed inset-0 bg-[#000000]/50 pointer-events-none z-0" />
-      <ThreeDLogo className="fixed inset-0 w-screen h-screen flex items-center justify-center z-[1] opacity-50 mix-blend-screen pointer-events-none overflow-hidden" />
       <div className="team-scanlines fixed inset-0 opacity-25 pointer-events-none z-30" />
       <div className="team-vignette fixed inset-0 z-30 pointer-events-none" />
       
@@ -324,7 +331,7 @@ export default function Publications() {
               <CornerBrackets />
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono tracking-widest uppercase">
                 <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
-                <span className="text-white font-semibold">HARSH_SYS // COMMAND_DIRECTIVE</span>
+                <span className="text-white font-semibold">S4DS_PUSH // PUBLISH CENTER</span>
                 <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
               </div>
             </div>
@@ -426,7 +433,14 @@ export default function Publications() {
                 <div className="w-full flex justify-between items-center px-6 py-4 border-b border-[#3585f6]/10 bg-[#000000]/40 relative z-10 shrink-0">
                    <div className="flex items-center gap-3">
                      <span className="w-2 h-2 rounded-full bg-[#3585f6] animate-pulse shadow-[0_0_10px_#3585f6]" />
-                     <span className="text-[11px] sm:text-xs text-white font-bold tracking-widest uppercase">VISUAL PREVIEW</span>
+                     <span className="text-[11px] sm:text-xs text-white font-bold tracking-widest uppercase">
+                       {selectedTitle ? `${selectedTitle} // VISUAL PREVIEW` : "VISUAL PREVIEW"}
+                     </span>
+                     {selectedImages.length > 1 && (
+                       <span className="text-[10px] sm:text-[11px] font-mono text-zinc-400 border-l border-zinc-700 pl-3">
+                         {currentImgIndex + 1} / {selectedImages.length}
+                       </span>
+                     )}
                    </div>
                    <button 
                      onClick={closeCarousel} 
@@ -443,7 +457,8 @@ export default function Publications() {
                   {selectedImages.length > 1 && (
                     <button 
                       onClick={prevImg} 
-                      className="absolute left-2 sm:left-6 p-3 bg-[#020817]/60 hover:bg-[#3585f6] backdrop-blur-md text-white border border-white/10 hover:border-transparent rounded-full z-[60] transition-all duration-300 transform sm:-translate-x-4 sm:opacity-0 sm:group-hover/modal:translate-x-0 sm:group-hover/modal:opacity-100 shadow-xl"
+                      aria-label="Previous image"
+                      className="absolute left-2 sm:left-6 p-3 bg-[#020817]/60 hover:bg-[#3585f6] backdrop-blur-md text-white border border-white/10 hover:border-transparent rounded-full z-[60] transition-all duration-300 transform sm:-translate-x-4 sm:opacity-0 sm:group-hover/modal:translate-x-0 sm:group-hover/modal:opacity-100 shadow-xl cursor-pointer"
                     >
                       <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
                     </button>
@@ -457,7 +472,7 @@ export default function Publications() {
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       src={selectedImages[currentImgIndex]} 
-                      alt="Publication detail view" 
+                      alt={selectedTitle ? `${selectedTitle} visual ${currentImgIndex + 1}` : "Publication detail view"} 
                       className="w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-xl shadow-2xl" 
                     />
                   </AnimatePresence>
@@ -465,7 +480,8 @@ export default function Publications() {
                   {selectedImages.length > 1 && (
                     <button 
                       onClick={nextImg} 
-                      className="absolute right-2 sm:right-6 p-3 bg-[#020817]/60 hover:bg-[#3585f6] backdrop-blur-md text-white border border-white/10 hover:border-transparent rounded-full z-[60] transition-all duration-300 transform sm:translate-x-4 sm:opacity-0 sm:group-hover/modal:translate-x-0 sm:group-hover/modal:opacity-100 shadow-xl"
+                      aria-label="Next image"
+                      className="absolute right-2 sm:right-6 p-3 bg-[#020817]/60 hover:bg-[#3585f6] backdrop-blur-md text-white border border-white/10 hover:border-transparent rounded-full z-[60] transition-all duration-300 transform sm:translate-x-4 sm:opacity-0 sm:group-hover/modal:translate-x-0 sm:group-hover/modal:opacity-100 shadow-xl cursor-pointer"
                     >
                       <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
                     </button>

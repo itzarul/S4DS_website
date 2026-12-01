@@ -22,7 +22,7 @@ export default function S4DSLogo({ className = "w-14 h-14", showText = true, siz
               TCET
             </span>
           </div>
-          <span className="text-[10px] font-mono tracking-wider text-zinc-400 uppercase mt-0.5">
+          <span className="text-[10px] font-mono tracking-wider text-zinc-400 uppercase mt-0.5 whitespace-nowrap">
             Society for Data Science
           </span>
         </div>

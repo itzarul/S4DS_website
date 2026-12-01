@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
-import Home from './pages/Home';
-import Team from './pages/Team';
-import Events from './pages/Events';
-import Publications from './pages/Publications';
-import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
-
 import CustomCursor from './components/CustomCursor';
+
+const Home = lazy(() => import('./pages/Home'));
+const Team = lazy(() => import('./pages/Team'));
+const Events = lazy(() => import('./pages/Events'));
+const Publications = lazy(() => import('./pages/Publications'));
+const Gallery = lazy(() => import('./pages/Gallery'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Scroll to top automatically when navigation changes
 function ScrollToTop() {
