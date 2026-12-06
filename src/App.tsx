@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Navbar } from './components/Navbar';
+import { Navbar } from './components/Navbar.tsx';
 import { PageTransition } from './components/PageTransition';
 import { CursorEffects } from './components/CursorEffects';
 import { Home } from './pages/Home/Home';
@@ -74,7 +74,7 @@ export function App() {
         )}
       </main>
       <PageTransition />
-      {(page === 'home' || page === 'team') && <CursorEffects />}
+      {(page === 'home' || page === 'team' || page === 'publication') && <CursorEffects />}
     </>
   );
 }
