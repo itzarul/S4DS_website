@@ -17,7 +17,6 @@ export default function mount(scope) {
     const $ = (selector) => document.querySelector(selector);
     const heroParts = [
       '#hero-title',
-      '.hero-location',
       '.hero-tag',
       '.site-nav',
       '.brand',
@@ -158,10 +157,10 @@ export default function mount(scope) {
         .to(fill, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, 1.2)
         .set($('#hero-title'), { autoAlpha: 1 }, 1.7)
         .call(() => window.playHeroDecode?.(), [], 1.7)
-        .to([$('.hero-location'), $('.hero-tag')], { autoAlpha: 1, duration: 0.22 }, 3.1)
+        .to($('.hero-tag'), { autoAlpha: 1, duration: 0.22 }, 3.1)
         .call(
           () => {
-            window.TextEffects?.play('.hero-location', 'flap');
+
             window.TextEffects?.play('.hero-tag p', 'type');
           },
           [],

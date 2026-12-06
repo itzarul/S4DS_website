@@ -394,7 +394,7 @@ export function Team() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className="flex items-center justify-center gap-2 sm:gap-4 max-w-2xl mx-auto mb-8 px-4"
+            className="flex items-center justify-center gap-2 sm:gap-4 max-w-2xl mx-auto mt-12 mb-8 px-4"
           >
             {/* Left cyber guide line with terminal dot */}
             <div className="flex-1 flex items-center justify-end relative h-4">

@@ -2,7 +2,7 @@ import { HeroScene } from './HeroSceneView';
 
 export function Hero() {
   return (
-    <section className="hero story-card story-card--hero relative overflow-hidden" aria-labelledby="hero-title">
+    <section className="hero story-card story-card--hero relative" aria-labelledby="hero-title">
       <div className="hero-frame relative z-10 pointer-events-none">
         <div className="hero-layout">
           <aside className="rail" aria-label="Project information">
@@ -16,7 +16,7 @@ export function Hero() {
           <div className="hero-content pointer-events-auto">
             <HeroScene />
             <div className="hero-copy">
-              <p className="hero-location">{'LOC.TCET'}</p>
+
               <h1 id="hero-title" className="hero-title">
                 <span>{'SOCIETY 4'}</span>
                 <span>{'DATA'}</span>

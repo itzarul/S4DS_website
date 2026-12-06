@@ -32,7 +32,7 @@ export default function mount(scope) {
     definitions.setAttribute('aria-hidden', 'true');
     definitions.style.position = 'absolute';
     definitions.innerHTML =
-      '<defs><filter id="cursor-goo" x="0" y="0" width="360" height="360" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/><feColorMatrix in="blur" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 35 -10"/></filter><mask id="cursor-blob-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="360" height="360" style="mask-type:alpha"><g filter="url(#cursor-goo)" fill="white"><circle cx="180" cy="180" r="33"/><circle cx="180" cy="180" r="55"/><circle cx="180" cy="180" r="38"/></g></mask></defs>';
+      '<defs><filter id="cursor-goo" x="0" y="0" width="360" height="360" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/><feColorMatrix in="blur" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 35 -10"/></filter><mask id="cursor-blob-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="360" height="360" style="mask-type:alpha"><g filter="url(#cursor-goo)" fill="white"><circle cx="180" cy="180" r="21"/><circle cx="180" cy="180" r="36"/><circle cx="180" cy="180" r="25"/></g></mask></defs>';
     document.body.append(definitions);
     const blobCircles = [...definitions.querySelectorAll('circle')];
     const blobs = [
@@ -70,8 +70,8 @@ export default function mount(scope) {
       cursorRaf = 0;
       trail.style.transform = `translate3d(${pointerX - 180}px,${pointerY - 180}px,0)`;
       blobs.forEach((blob, i) => {
-        blobCircles[i].setAttribute('cx', 180 + Math.max(-110, Math.min(110, blob.x - pointerX)));
-        blobCircles[i].setAttribute('cy', 180 + Math.max(-110, Math.min(110, blob.y - pointerY)));
+        blobCircles[i].setAttribute('cx', 180 + Math.max(-70, Math.min(70, blob.x - pointerX)));
+        blobCircles[i].setAttribute('cy', 180 + Math.max(-70, Math.min(70, blob.y - pointerY)));
       });
     }
     function queueBlob() {
