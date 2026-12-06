@@ -13,6 +13,7 @@ export default defineConfig({
         events: 'events.html',
         gallery: 'gallery.html',
         publication: 'publication.html',
+        clash: 'clash-of-prompts.html',
       },
       output: {
         manualChunks(id) {
