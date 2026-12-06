@@ -11,13 +11,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -33,30 +30,30 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed z-50 transition-all duration-300 top-0 left-0 w-full sm:top-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-[92%] max-w-7xl border-0 outline-none ${
           isScrolled
-            ? 'bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800/80 py-3 shadow-2xl shadow-blue-500/5'
-            : 'bg-transparent py-5'
+            ? 'bg-zinc-950/85 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.65)] sm:rounded-full py-2.5 px-4 sm:px-7'
+            : 'bg-transparent py-5 px-4 sm:px-8'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full mx-auto flex items-center justify-between gap-4">
           {/* S4DS Brand Logo */}
-          <Link to="/" className="outline-none" onClick={() => setMobileMenuOpen(false)}>
-            <S4DSLogo className="w-9 h-9" />
+          <Link to="/" className="outline-none shrink-0" onClick={() => setMobileMenuOpen(false)}>
+            <S4DSLogo className="w-12 h-12 sm:w-14 sm:h-14" />
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-zinc-900/60 p-1.5 rounded-full border border-zinc-800/80 backdrop-blur-lg">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2 p-1">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
+                  className={`relative px-4 lg:px-5 py-2 rounded-full text-xs font-bold tracking-wide whitespace-nowrap outline-none focus:outline-none transition-all duration-300 ${
                     isActive
-                      ? 'text-white'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]'
+                      : 'text-white/65 hover:text-white hover:bg-white/[0.06]'
                   }`}
                 >
                   {isActive && (
@@ -73,13 +70,14 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Button (Desktop) */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="relative group px-5 py-2.5 rounded-full font-bold text-xs text-white bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:opacity-95 transition-transform hover:scale-105 shadow-xl shadow-blue-600/25 flex items-center gap-2"
+              className="relative group px-5 py-2.5 rounded-full font-bold text-xs text-white whitespace-nowrap outline-none focus:outline-none bg-zinc-900/80 hover:bg-zinc-800/90 border border-zinc-800/90 hover:border-blue-400/40 backdrop-blur-md transition-all duration-300 hover:scale-105 shadow-lg shadow-black/40 flex items-center gap-2 overflow-hidden"
             >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-200 animate-pulse" />
-              <span>Join S4DS</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600/35 via-cyan-500/35 to-blue-600/35 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <Sparkles className="w-3.5 h-3.5 text-cyan-300 animate-pulse relative z-10 shrink-0" />
+              <span className="relative z-10 tracking-widest uppercase">Join S4DS</span>
             </Link>
           </div>
 
