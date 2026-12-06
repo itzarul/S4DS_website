@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useLayoutEffect } from "react";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import {
   hodData,
   facultyInchargeData,
@@ -8,27 +8,7 @@ import {
   coreTeam2026_2027,
   coreTeam2025_2026,
 } from "../data/team";
-import {
-  Linkedin,
-  Github,
-  Mail,
-  Search,
-  X,
-  Terminal,
-  Cpu,
-  Shield,
-  Award,
-  Sparkles,
-  Globe,
-  ArrowUpRight,
-  ChevronDown,
-  Check,
-  Calendar,
-} from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { Linkedin, Mail, Globe, ArrowUpRight, ChevronDown, Check } from "lucide-react";
 
 function CornerBrackets({
   className = "border-[#3585f6]",
@@ -73,32 +53,10 @@ const slideInLeft = {
   show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } },
 };
 
-const slideInRight = {
-  hidden: { opacity: 0, x: 28 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } },
-};
-
 const scaleIn = {
   hidden: { opacity: 0, scale: 0.85 },
   show: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: EASE } },
 };
-
-/* Masked line reveal for headings */
-const maskedLine = {
-  hidden: { y: "110%" },
-  show: { y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
-/* ---------------- Animated count-up stat ---------------- */
-function AnimatedCounter({ to }) {
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (v) => Math.round(v));
-  useEffect(() => {
-    const controls = animate(count, to, { duration: 1.4, ease: "easeOut" });
-    return () => controls.stop();
-  }, [to]);
-  return <motion.span>{rounded}</motion.span>;
-}
 
 /* ---------------- Member Card Animation Variants ---------------- */
 const cardVariants = {
@@ -125,13 +83,21 @@ const detailVariants = {
   },
 };
 
+/* ---------------- Search matching (shared by every grid) ---------------- */
+const SEARCH_FIELDS = ["name", "codeName", "role", "designation", "nodeId", "bio"];
+
+function matchesSearch(member, searchQuery) {
+  if (!searchQuery) return true;
+  const query = searchQuery.toLowerCase();
+  return SEARCH_FIELDS.some((field) => member[field]?.toLowerCase().includes(query));
+}
+
 /* ---------------- Reusable Member Profile Card ---------------- */
 const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits }) {
   const nameParts = member.name ? member.name.split(" ") : [];
 
   return (
     <motion.div
-      key={member.id}
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
@@ -259,7 +225,8 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
                 src={member.image}
                 className="w-full h-full object-cover object-center filter contrast-110 group-hover:scale-105 transition-transform duration-500"
                 alt={member.name}
-                fetchPriority="high"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-[#012f7c]/10 mix-blend-overlay pointer-events-none"></div>
             </div>
@@ -298,30 +265,14 @@ const CoreTeamGrid = React.memo(function CoreTeamGrid({ members, className, sear
     <div
       className={`team-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto ${className}`}
     >
-      {members.map((member) => {
-        // Search filter helper function for individual members
-        const matchesSearch = () => {
-          if (!searchQuery) return true;
-          const query = searchQuery.toLowerCase();
-          return (
-            (member.name && member.name.toLowerCase().includes(query)) ||
-            (member.codeName && member.codeName.toLowerCase().includes(query)) ||
-            (member.role && member.role.toLowerCase().includes(query)) ||
-            (member.designation && member.designation.toLowerCase().includes(query)) ||
-            (member.nodeId && member.nodeId.toLowerCase().includes(query)) ||
-            (member.bio && member.bio.toLowerCase().includes(query))
-          );
-        };
-
-        return (
-          <MemberCard
-            key={member.id}
-            member={member}
-            isMatch={matchesSearch()}
-            yearDigits={yearDigits}
-          />
-        );
-      })}
+      {members.map((member) => (
+        <MemberCard
+          key={member.id}
+          member={member}
+          isMatch={matchesSearch(member, searchQuery)}
+          yearDigits={yearDigits}
+        />
+      ))}
     </div>
   );
 });
@@ -400,7 +351,7 @@ const facultyMembers = [
 ];
 
 export default function Team() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState("2026-2027");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -422,28 +373,9 @@ export default function Team() {
       ? executiveCoreMembers2026.length
       : executiveCoreMembers2025.length);
 
-  // Search filter helper function
-  const matchesSearch = (item) => {
-    if (!searchQuery) return true;
-    const query = searchQuery.toLowerCase();
-    return (
-      (item.name && item.name.toLowerCase().includes(query)) ||
-      (item.codeName && item.codeName.toLowerCase().includes(query)) ||
-      (item.role && item.role.toLowerCase().includes(query)) ||
-      (item.designation && item.designation.toLowerCase().includes(query)) ||
-      (item.nodeId && item.nodeId.toLowerCase().includes(query)) ||
-      (item.bio && item.bio.toLowerCase().includes(query))
-    );
-  };
-
-  const containerRef = useRef(null);
-
-
-
   return (
     <div
-      ref={containerRef}
-      className="min-h-screen bg-[#000000] text-slate-100 pt-24 pb-24 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden"
+      className="min-h-screen bg-[#000000] text-slate-100 pt-24 pb-12 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden"
     >
       {/* Background Image and Overlays */}
       <div
@@ -655,7 +587,7 @@ export default function Team() {
 
           <motion.div className="team-card-grid grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {facultyMembers.map((member) => {
-              const isMatch = matchesSearch(member);
+              const isMatch = matchesSearch(member, searchQuery);
               return (
                 <MemberCard
                   key={member.id}
@@ -679,7 +611,7 @@ export default function Team() {
         />
 
         {/* ================= LEVEL 2: CORE ================= */}
-        <section className="my-20">
+        <section className="mt-20">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
             <motion.div
               variants={staggerContainer}
