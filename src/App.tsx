@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Navbar } from './components/Navbar';
+import { Navbar } from "./components/Navbar.tsx";
 import { JoinModal } from './components/JoinModal';
 import { PageTransition } from './components/PageTransition';
 import { CursorEffects } from './components/CursorEffects';
