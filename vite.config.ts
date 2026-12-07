@@ -16,6 +16,7 @@ export default defineConfig({
         clash: 'clash-of-prompts.html',
         alumni: 'alumni-connect.html',
         zephyr: 'zephyr.html',
+        analytrix: 'analytrix.html',
       },
       output: {
         manualChunks(id) {

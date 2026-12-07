@@ -13,6 +13,7 @@
 @source not '../pages/ClashOfPrompts';
 @source not '../pages/AlumniConnect';
 @source not '../pages/Zephyr';
+@source not '../pages/Analytrix';
 
 html {
   scrollbar-gutter: stable;

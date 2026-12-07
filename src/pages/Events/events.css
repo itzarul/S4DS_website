@@ -18,7 +18,7 @@
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.5rem);
   width: 100%;
 }
@@ -126,9 +126,20 @@
   background: #6ba1ff;
 }
 
+@media (max-width: 760px) {
+  .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(560px, 100%);
+  }
+}
+
 @media (max-width: 640px) {
   .events-page {
     padding: 20svh 5vw 8svh;
+  }
+
+  .events-grid {
+    width: 100%;
   }
 
   .event-card-cta {

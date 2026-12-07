@@ -43,6 +43,18 @@ export function Events() {
             <span className="event-card-meta">{"COSMIC GATEWAY // TCET'S TECH FEST"}</span>
             <span className="event-card-cta">{'ENTER THE GATEWAY'}</span>
           </a>
+          <a
+            className="event-card"
+            href="/analytrix.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Analytrix — open the event page in a new tab"
+          >
+            <span className="event-card-badge">{'DATA & AI'}</span>
+            <span className="event-card-title">{'ANALYTRIX'}</span>
+            <span className="event-card-meta">{'DATA SCIENCE // AI EVENT'}</span>
+            <span className="event-card-cta">{'EXPLORE ANALYTRIX'}</span>
+          </a>
         </div>
       </div>
     </section>
