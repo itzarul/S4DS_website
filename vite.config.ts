@@ -15,6 +15,7 @@ export default defineConfig({
         publication: 'publication.html',
         clash: 'clash-of-prompts.html',
         alumni: 'alumni-connect.html',
+        zephyr: 'zephyr.html',
       },
       output: {
         manualChunks(id) {

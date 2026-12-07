@@ -31,6 +31,18 @@ export function Events() {
             <span className="event-card-meta">{'REAL EXPERIENCES // VALUABLE GUIDANCE'}</span>
             <span className="event-card-cta">{'MEET THE ALUMNI'}</span>
           </a>
+          <a
+            className="event-card"
+            href="/zephyr.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Zephyr 2025 — open the event page in a new tab"
+          >
+            <span className="event-card-badge">{'ANNUAL FEST'}</span>
+            <span className="event-card-title">{'ZEPHYR 2025'}</span>
+            <span className="event-card-meta">{"COSMIC GATEWAY // TCET'S TECH FEST"}</span>
+            <span className="event-card-cta">{'ENTER THE GATEWAY'}</span>
+          </a>
         </div>
       </div>
     </section>
