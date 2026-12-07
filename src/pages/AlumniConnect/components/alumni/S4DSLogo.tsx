@@ -13,7 +13,7 @@ export const S4DSLogo: React.FC<S4DSLogoProps> = ({ className = '', size = 52 })
       title="S4DS Global Network"
     >
       <img
-        src="/S4DS new logo.png"
+        src="/logo.png"
         alt="S4DS Logo"
         className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,81,255,0.35)]"
       />
