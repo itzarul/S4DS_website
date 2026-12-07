@@ -14,6 +14,7 @@ export default defineConfig({
         gallery: 'gallery.html',
         publication: 'publication.html',
         clash: 'clash-of-prompts.html',
+        alumni: 'alumni-connect.html',
       },
       output: {
         manualChunks(id) {

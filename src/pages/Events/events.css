@@ -12,8 +12,15 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(1.4rem, 2.4vw, 2.2rem);
-  width: min(960px, 100%);
+  width: min(1120px, 100%);
   text-align: center;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
 }
 
 .events-kicker {
@@ -33,7 +40,7 @@
   position: relative;
   display: grid;
   gap: 1rem;
-  width: min(560px, 100%);
+  width: 100%;
   padding: clamp(24px, 3.4vw, 48px);
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #ffffff08, #00000042);
@@ -119,12 +126,19 @@
   background: #6ba1ff;
 }
 
+@media (max-width: 860px) {
+  .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(560px, 100%);
+  }
+}
+
 @media (max-width: 640px) {
   .events-page {
     padding: 20svh 5vw 8svh;
   }
 
-  .event-card {
+  .events-grid {
     width: 100%;
   }
 

@@ -6,18 +6,32 @@ export function Events() {
         <h1 id="events-title" className="events-title">
           {'EVENTS'}
         </h1>
-        <a
-          className="event-card"
-          href="/clash-of-prompts.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Clash of Prompts — open the event page in a new tab"
-        >
-          <span className="event-card-badge">{'FEATURED EVENT'}</span>
-          <span className="event-card-title">{'CLASH OF PROMPTS'}</span>
-          <span className="event-card-meta">{'7 AUGUST 2026 // SEMINAR HALL-03, TCET'}</span>
-          <span className="event-card-cta">{'ENTER THE ARENA'}</span>
-        </a>
+        <div className="events-grid">
+          <a
+            className="event-card"
+            href="/clash-of-prompts.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Clash of Prompts — open the event page in a new tab"
+          >
+            <span className="event-card-badge">{'FEATURED EVENT'}</span>
+            <span className="event-card-title">{'CLASH OF PROMPTS'}</span>
+            <span className="event-card-meta">{'7 AUGUST 2026 // SEMINAR HALL-03, TCET'}</span>
+            <span className="event-card-cta">{'ENTER THE ARENA'}</span>
+          </a>
+          <a
+            className="event-card"
+            href="/alumni-connect.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Alumni Connect — open the event page in a new tab"
+          >
+            <span className="event-card-badge">{'ALUMNI SERIES'}</span>
+            <span className="event-card-title">{'ALUMNI CONNECT'}</span>
+            <span className="event-card-meta">{'REAL EXPERIENCES // VALUABLE GUIDANCE'}</span>
+            <span className="event-card-cta">{'MEET THE ALUMNI'}</span>
+          </a>
+        </div>
       </div>
     </section>
   );
