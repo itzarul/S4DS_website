@@ -13,6 +13,10 @@ export default defineConfig({
         events: 'events.html',
         gallery: 'gallery.html',
         publication: 'publication.html',
+        clash: 'clash-of-prompts.html',
+        alumni: 'alumni-connect.html',
+        zephyr: 'zephyr.html',
+        analytrix: 'analytrix.html',
       },
       output: {
         manualChunks(id) {

@@ -74,7 +74,7 @@ export function App() {
         )}
       </main>
       <PageTransition />
-      {(page === 'home' || page === 'team' || page === 'publication') && <CursorEffects />}
+      {(page === 'home' || page === 'team' || page === 'publication' || page === 'events' || page === 'gallery') && <CursorEffects />}
     </>
   );
 }
