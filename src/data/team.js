@@ -47,7 +47,7 @@ export const coreTeam2025_2026 = [
     role: 'Vice Chairperson',
     category: 'Core',
     bio: 'Driving operational strategies, team execution, and overarching leadership across club initiatives.',
-    image: '/team/kriti_saxena.JPG',
+    image: '/team/vcp2025.jpeg',
     linkedin: '',
   },
   {
