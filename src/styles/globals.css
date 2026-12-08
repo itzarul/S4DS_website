@@ -7,8 +7,13 @@
 @import '../pages/Home/text/text-effects.css';
 @import './interactions.css';
 @import '../pages/Home/Footer/footer.css';
+@import '../pages/Events/events.css';
 @import './navigation.css';
 @source '../';
+@source not '../pages/ClashOfPrompts';
+@source not '../pages/AlumniConnect';
+@source not '../pages/Zephyr';
+@source not '../pages/Analytrix';
 
 html {
   scrollbar-gutter: stable;

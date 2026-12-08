@@ -1,0 +1,1375 @@
+@import 'tailwindcss' source(none);
+@source "./";
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-cream: var(--cream);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-sky-deep: var(--sky-deep);
+  --color-ember: var(--ember);
+  --font-display: 'Luckiest Guy', system-ui, sans-serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.18 0.05 265);
+  --foreground: oklch(0.97 0.02 85);
+  --card: oklch(0.26 0.05 60);
+  --card-foreground: oklch(0.97 0.02 85);
+  --popover: oklch(0.2 0.04 265);
+  --popover-foreground: oklch(0.97 0.02 85);
+  --primary: oklch(0.78 0.16 76);
+  --primary-foreground: oklch(0.22 0.06 55);
+  --secondary: oklch(0.42 0.09 45);
+  --secondary-foreground: oklch(0.97 0.02 85);
+  --muted: oklch(0.3 0.04 265);
+  --muted-foreground: oklch(0.82 0.03 85);
+  --accent: oklch(0.55 0.19 27);
+  --accent-foreground: oklch(0.97 0.02 85);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.97 0.02 85);
+  --border: oklch(0.42 0.07 60);
+  --input: oklch(0.42 0.07 60);
+  --ring: oklch(0.78 0.16 76);
+
+  --gold: oklch(0.82 0.16 82);
+  --gold-deep: oklch(0.62 0.15 62);
+  --cream: oklch(0.96 0.03 90);
+  --wood: oklch(0.52 0.09 62);
+  --wood-dark: oklch(0.34 0.06 55);
+  --sky-deep: oklch(0.33 0.11 255);
+  --ember: oklch(0.62 0.2 35);
+
+  --shadow-plank: 0 18px 40px -14px oklch(0.15 0.05 45 / 0.7);
+  --gradient-gold: linear-gradient(180deg, var(--cream), var(--gold) 55%, var(--gold-deep));
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility title-carved {
+  font-family: var(--font-display);
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 2px 0 oklch(0.28 0.06 50),
+    0 5px 0 oklch(0.22 0.05 45),
+    0 10px 24px oklch(0.15 0.05 45 / 0.8);
+}
+
+@utility title-gold {
+  font-family: var(--font-display);
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02em;
+  filter: drop-shadow(0 4px 0 oklch(0.3 0.09 45)) drop-shadow(0 10px 20px oklch(0.15 0.05 45 / 0.7));
+}
+
+@utility plank {
+  background-image: repeating-linear-gradient(
+    180deg,
+    oklch(0.5 0.09 62) 0px,
+    oklch(0.47 0.09 60) 6px,
+    oklch(0.52 0.09 64) 12px
+  );
+  border: 4px solid var(--wood-dark);
+  border-radius: 6px;
+  box-shadow:
+    var(--shadow-plank),
+    inset 0 0 24px oklch(0.25 0.06 50 / 0.6);
+}
+
+@utility stone-panel {
+  background: linear-gradient(180deg, oklch(0.32 0.02 265 / 0.92), oklch(0.2 0.03 265 / 0.94));
+  border: 3px solid var(--gold-deep);
+  box-shadow:
+    0 20px 50px -18px oklch(0.1 0.04 265 / 0.9),
+    inset 0 0 30px oklch(0.1 0.04 265 / 0.6);
+}
+
+:root {
+  /* Board material — grain harvested from the supplied Rewards artwork
+     (battle-log-board-tex.png), so the planks share the finale's timber. */
+  --battle-wood: oklch(0.45 0.085 46);
+  --battle-ink: oklch(0.2 0.04 42);
+  --battle-edge: oklch(0.31 0.06 46);
+  --battle-rim: oklch(0.6 0.12 63);
+  --battle-board-shadow:
+    0 20px 46px oklch(0.09 0.03 32 / 0.66), inset 0 0 0 2px oklch(0.74 0.12 66 / 0.42),
+    inset 0 3px 10px oklch(0.94 0.1 82 / 0.16), inset 0 -8px 16px oklch(0.08 0.02 35 / 0.42);
+  --battle-text-shadow:
+    2px 0 var(--battle-ink), -2px 0 var(--battle-ink), 0 -2px var(--battle-ink),
+    0 3px var(--battle-ink), 0 5px var(--battle-edge);
+  --battle-bolt-gradient: linear-gradient(
+    135deg,
+    oklch(0.82 0.06 80),
+    oklch(0.54 0.055 62) 48%,
+    oklch(0.34 0.04 55)
+  );
+  --battle-atmosphere-gradient: linear-gradient(
+    180deg,
+    var(--background) 0%,
+    oklch(0.16 0.05 265 / 0.45) 12%,
+    oklch(0.16 0.05 265 / 0.28) 42%,
+    oklch(0.2 0.05 260 / 0.15) 62%,
+    oklch(0.2 0.05 260 / 0.3) 85%,
+    var(--background) 100%
+  );
+  --battle-photo-selection: oklch(0.25 0.042 148);
+  --battle-photo-rng: oklch(0.27 0.055 238);
+  --battle-photo-reverse: oklch(0.3 0.05 50);
+  --battle-photo-rewards: oklch(0.32 0.09 68);
+  --battle-info-background: linear-gradient(135deg, oklch(0.33 0.065 50), oklch(0.255 0.05 46));
+  --battle-info-rim: oklch(0.58 0.115 64);
+  --battle-timber-light: oklch(0.76 0.135 65);
+  --battle-timber-shadow: oklch(0.32 0.085 45);
+  --battle-letter-face: linear-gradient(180deg, oklch(0.99 0.035 94) 10%, oklch(0.92 0.075 86) 80%);
+  --battle-letter-outline: oklch(0.27 0.07 47);
+  --battle-header-shadow: 0 5px 0 var(--battle-timber-shadow), 0 9px 12px var(--battle-ink);
+  --battle-frame-bevel:
+    inset 3px 3px 0 var(--battle-timber-light), inset -4px -4px 0 var(--battle-timber-shadow);
+  --gallery-scene-shade: oklch(0.16 0.05 265 / 0.6);
+  --footer-scene-shade: oklch(0.12 0.04 265 / 0.55);
+}
+
+.battle-log {
+  background: var(--background);
+}
+.battle-scenery {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+/* Soft-edged backdrops: each sheet fades in/out over a wide band so the
+   workshop/beach join (and the section edge) never reads as a hard line.
+   Both sheets share the same parallax speed, so the crossfade stays put. */
+.battle-scenery-workshop {
+  top: 0;
+  height: 68%;
+  mask-image: linear-gradient(180deg, transparent 0%, black 10%, black 72%, transparent);
+}
+.battle-scenery-beach {
+  top: 40%;
+  bottom: 0;
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 6%,
+    black 42%,
+    black 88%,
+    transparent
+  );
+}
+.battle-scenery-mist {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 44%;
+  height: 20%;
+  opacity: 0.22;
+  mask-image: linear-gradient(180deg, transparent, black 35%, black 65%, transparent);
+}
+.scene-cloud-transition {
+  height: 36svh;
+  margin-block: -18svh;
+  mask-image: linear-gradient(180deg, transparent, black 35%, black 65%, transparent);
+}
+.scene-cloud-transition img {
+  filter: blur(14px);
+  opacity: 0.24 !important;
+}
+/* The non-seamless transition bands also clip their cloud sheets with
+   overflow-hidden, so their top/bottom clip edges must be faded out too. */
+.cloud-transition-band {
+  mask-image: linear-gradient(180deg, transparent 0%, black 26%, black 62%, transparent 100%);
+}
+.scene-backdrop {
+  mask-image: linear-gradient(180deg, transparent, black 18%, black 78%, transparent);
+}
+.scene-ground-mist {
+  mask-image: linear-gradient(180deg, transparent, black 28%, black 68%, transparent);
+}
+.gallery-scene-shade {
+  background: var(--gallery-scene-shade);
+}
+.footer-scene-shade {
+  background: var(--footer-scene-shade);
+}
+.battle-atmosphere {
+  background: var(--battle-atmosphere-gradient);
+}
+.battle-content {
+  padding-top: max(10rem, 23svh);
+}
+.battle-heading {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+.battle-heading-art {
+  display: block;
+  width: clamp(300px, 44vw, 560px);
+  height: auto;
+  filter: drop-shadow(0 16px 26px oklch(0.15 0.05 45 / 0.5));
+  user-select: none;
+  pointer-events: none;
+}
+.battle-layout {
+  display: grid;
+  gap: 2rem;
+}
+.battle-chapter {
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-block: 2rem;
+}
+.battle-story-depth,
+.battle-photo-depth {
+  min-width: 0;
+}
+.battle-chapter:nth-child(2) .battle-story-depth {
+  grid-column: 2;
+  grid-row: 1;
+}
+.battle-chapter:nth-child(2) .battle-photo-depth {
+  grid-column: 1;
+  grid-row: 1;
+}
+.battle-rewards-finale {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-block: 5rem 8rem;
+  scroll-margin-top: 3rem;
+}
+.battle-board {
+  width: 100%;
+  overflow: visible;
+  border: 8px solid var(--battle-rim);
+  border-bottom-color: var(--battle-timber-shadow);
+  border-radius: 6px;
+  padding: 0 1.1rem 1.1rem;
+  background: var(--battle-wood);
+  box-shadow: var(--battle-frame-bevel), var(--battle-board-shadow);
+}
+.battle-board-header {
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 1.8rem;
+  text-align: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 0;
+  margin: -8px -1.8rem 1.4rem;
+  border-radius: 4px;
+  box-shadow: var(--battle-header-shadow);
+}
+.battle-board-info {
+  position: relative;
+  padding: 1.25rem;
+  border: 3px double var(--battle-info-rim);
+  border-radius: 4px;
+  background: var(--battle-info-background);
+  box-shadow:
+    inset 0 1px 0 var(--battle-rim),
+    inset 0 0 22px var(--battle-ink);
+}
+.battle-board-info::before,
+.battle-board-info::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--battle-rim);
+  transform: rotate(45deg);
+  background: var(--battle-wood);
+  left: calc(50% - 5px);
+}
+.battle-board-info::before {
+  top: -7px;
+}
+.battle-board-info::after {
+  bottom: -7px;
+}
+.battle-board > .battle-bolt-tl,
+.battle-board > .battle-bolt-tr {
+  display: none;
+}
+.battle-rewards-art {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(var(--shadow-plank));
+}
+.battle-board,
+.battle-photo-frame {
+  background-repeat: repeat;
+  background-size: 280px 32px;
+}
+
+/* Joinery + grain over the shared plank texture: plank seams, diagonal grain
+   streaks and a soft edge vignette so boards read as real timbre planks. */
+.battle-board::before,
+.battle-photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 138px,
+      oklch(0.1 0.025 38 / 0.24) 138px 140px,
+      transparent 140px 280px
+    ),
+    repeating-linear-gradient(103deg, oklch(0.13 0.02 36 / 0.09) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(287deg, oklch(0.96 0.08 78 / 0.05) 0 1px, transparent 1px 9px),
+    linear-gradient(
+      90deg,
+      oklch(0.07 0.02 32 / 0.22),
+      transparent 10%,
+      transparent 90%,
+      oklch(0.07 0.02 32 / 0.26)
+    ),
+    linear-gradient(180deg, oklch(0.07 0.02 32 / 0.12), transparent 14%);
+}
+/* Darker board timber: an isolated multiply shade over the planks themselves.
+   z-index:-1 keeps it beneath the header art, info panel and photo window, so
+   only the wood deepens while every title, caption and image keeps its contrast. */
+.battle-board,
+.battle-photo-frame {
+  isolation: isolate;
+}
+.battle-board::after,
+.battle-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+  background: oklch(0.18 0.02 40 / 0.2);
+}
+.battle-chapter-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--battle-rim);
+  text-shadow: 0 1px 0 oklch(0.18 0.04 42 / 0.85);
+  margin-bottom: 0.5rem;
+}
+.battle-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.12;
+  color: var(--cream);
+  text-shadow:
+    0 3px 0 var(--battle-letter-outline),
+    0 5px 0 var(--battle-ink),
+    2px 6px 2px var(--battle-ink);
+  -webkit-text-stroke: 1.5px var(--battle-letter-outline);
+  paint-order: stroke fill;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+.battle-card-title > span {
+  display: block;
+}
+.battle-round-label {
+  color: var(--gold);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin-bottom: 0.15rem;
+  -webkit-text-stroke-width: 1px;
+}
+.battle-card-body {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  text-shadow:
+    0 2px 0 var(--battle-ink),
+    1px 3px 0 var(--battle-letter-outline);
+  -webkit-text-stroke: 0.4px var(--battle-letter-outline);
+  paint-order: stroke fill;
+}
+.battle-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1.25rem;
+  color: var(--battle-rim);
+}
+.battle-divider::before,
+.battle-divider::after {
+  content: '';
+  height: 2px;
+  flex: 1;
+  background: var(--battle-rim);
+  opacity: 0.7;
+}
+.battle-bolt {
+  position: absolute;
+  z-index: 20;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: var(--battle-bolt-gradient);
+  border: 1px solid var(--battle-ink);
+  box-shadow: 1px 2px 2px var(--battle-ink);
+}
+.battle-bolt-tl {
+  top: 10px;
+  left: 10px;
+}
+.battle-bolt-tr {
+  top: 10px;
+  right: 10px;
+}
+.battle-bolt-bl {
+  bottom: 10px;
+  left: 10px;
+}
+.battle-bolt-br {
+  bottom: 10px;
+  right: 10px;
+}
+.battle-photo-column {
+  min-width: 0;
+}
+.battle-photo-sticky {
+  position: sticky;
+  top: calc(50svh - 190px);
+  padding-block: 1.5rem;
+}
+.battle-photo-frame {
+  position: relative;
+  overflow: hidden;
+  padding: 21px;
+  border: 6px solid var(--battle-rim);
+  border-bottom-color: var(--battle-timber-shadow);
+  border-radius: 6px;
+  background: var(--battle-wood);
+  box-shadow: var(--battle-frame-bevel), var(--battle-board-shadow);
+}
+/* z-index keeps the photo above the frame's ::before plank-grain/seam overlay,
+   which otherwise multiplies 2px dark seam lines straight across the image. */
+.battle-photo-window {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 3;
+  border: 3px solid var(--battle-ink);
+  background: var(--background);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+}
+.battle-photo-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+}
+.battle-photo-state-0 {
+  background: var(--battle-photo-selection);
+}
+.battle-photo-state-1 {
+  background: var(--battle-photo-rng);
+}
+.battle-photo-state-2 {
+  background: var(--battle-photo-reverse);
+}
+.battle-photo-state-3 {
+  background: var(--battle-photo-rewards);
+}
+.battle-photo-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-top: 1.25rem;
+  text-shadow: var(--battle-text-shadow);
+}
+.battle-photo-index-line {
+  height: 1px;
+  width: 64px;
+  background: var(--gold);
+}
+@media (max-width: 767px) {
+  .battle-layout {
+    gap: 2rem;
+  }
+  .battle-chapter {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+  .battle-chapter:nth-child(2) .battle-story-depth,
+  .battle-chapter:nth-child(2) .battle-photo-depth {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .battle-photo-depth {
+    width: 88%;
+    justify-self: end;
+  }
+  .battle-chapter:nth-child(2) .battle-photo-depth {
+    justify-self: start;
+  }
+  .battle-photo-frame {
+    padding: 10px;
+    border-width: 3px;
+  }
+  .battle-photo-window {
+    aspect-ratio: 4 / 3;
+    border-width: 2px;
+  }
+  .battle-photo-frame .battle-bolt {
+    width: 10px;
+    height: 10px;
+  }
+  .battle-rewards-finale {
+    margin-inline: -0.5rem;
+    padding-block: 3rem 5rem;
+  }
+  .battle-board {
+    padding: 0 0.75rem 0.75rem;
+    border-width: 6px;
+  }
+  .battle-board-header {
+    min-height: 88px;
+    padding: 0.85rem 1.4rem;
+    margin: -6px -1.25rem 1rem;
+  }
+  .battle-board-info {
+    padding: 0.9rem 0.85rem;
+  }
+  .battle-chapter-number {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .battle-card-title {
+    font-size: 1.5rem;
+  }
+  .battle-round-label {
+    font-size: 0.95rem;
+  }
+  .battle-divider {
+    margin-block: 0.85rem;
+  }
+  .battle-card-body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BATTLE LOG — scroll choreography
+   #15 pinned horizontal track · #31 wooden track + torch brackets
+   #33 travelling flame · #4 shadow → torchlight reveal · #24 carve-in title
+   ══════════════════════════════════════════════════════════════════════ */
+
+.battle-hscroll {
+  position: relative;
+  margin-top: 2.5rem;
+}
+.battle-hscroll-pin {
+  position: relative;
+}
+.battle-hscroll-track {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-inline: 20px;
+  will-change: transform;
+}
+
+.battle-panel {
+  position: relative;
+  min-width: 0;
+}
+
+/* ── #4 · shadow veil + the torch wash that replaces it ── */
+.battle-veil {
+  position: absolute;
+  inset: -3px;
+  z-index: 60;
+  pointer-events: none;
+  background: radial-gradient(
+    125% 100% at 50% 0%,
+    oklch(0.14 0.025 42 / 0.9),
+    oklch(0.055 0.015 42 / 0.96)
+  );
+}
+.battle-lamplight {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+/* Purely vertical, edge-free ramp: no blobs, no falloff circles, and — because
+   it has zero horizontal variation — no seam where two panels sit side by side. */
+.battle-lamplight-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    oklch(0.96 0.1 78 / 0) 6%,
+    oklch(0.955 0.1 78 / 0.05) 48%,
+    oklch(0.95 0.1 76 / 0.13) 100%
+  );
+}
+.battle-lamplight-flicker {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    oklch(0.97 0.08 84 / 0) 22%,
+    oklch(0.97 0.08 84 / 0.04) 74%,
+    oklch(0.97 0.08 84 / 0.09) 100%
+  );
+  animation: battle-light-flicker 2.9s ease-in-out infinite;
+}
+@keyframes battle-light-flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  16% {
+    opacity: 0.85;
+  }
+  30% {
+    opacity: 0.62;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  62% {
+    opacity: 0.7;
+  }
+  78% {
+    opacity: 0.88;
+  }
+}
+
+/* ── #31 · wooden track, knots, torches ── */
+.battle-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.5svh;
+  height: 76px;
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.battle-rail-plank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background-color: var(--battle-wood);
+  background-size: 280px 32px;
+  background-blend-mode: multiply;
+  border-top: 2px solid var(--battle-rim);
+  border-bottom: 3px solid oklch(0.19 0.035 44);
+  box-shadow: 0 16px 34px oklch(0.09 0.03 32 / 0.68);
+}
+.battle-rail-nubs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 15px;
+}
+.battle-rail-nub {
+  position: absolute;
+  bottom: 0;
+  width: 11px;
+  height: 15px;
+  margin-left: -5.5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, oklch(0.8 0.07 76), oklch(0.46 0.065 58));
+  box-shadow: 0 1px 2px var(--battle-ink);
+  opacity: 0.75;
+}
+
+.battle-torch {
+  position: absolute;
+  bottom: 22px;
+  width: 0;
+  height: 0;
+}
+.battle-torch-stick {
+  position: absolute;
+  bottom: -3px;
+  left: -3px;
+  width: 7px;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    oklch(0.26 0.05 44),
+    oklch(0.47 0.085 50) 42%,
+    oklch(0.2 0.045 42) 78%,
+    oklch(0.34 0.06 48)
+  );
+  transform: rotate(-14deg);
+  transform-origin: bottom center;
+  box-shadow:
+    0 3px 8px oklch(0.07 0.02 34 / 0.7),
+    inset 0 1px 0 oklch(0.86 0.08 72 / 0.25);
+}
+.battle-torch-cup {
+  position: absolute;
+  bottom: 34px;
+  left: -11px;
+  width: 22px;
+  height: 15px;
+  border-radius: 3px 3px 50% 50% / 3px 3px 78% 78%;
+  border-top: 1px solid oklch(0.9 0.08 76 / 0.55);
+  background: linear-gradient(
+    180deg,
+    oklch(0.66 0.115 62) 0%,
+    oklch(0.34 0.075 52) 55%,
+    oklch(0.21 0.05 46) 100%
+  );
+  box-shadow:
+    inset 0 2px 3px oklch(0.92 0.1 82 / 0.4),
+    inset 0 -4px 6px oklch(0.08 0.03 38 / 0.75),
+    0 2px 5px oklch(0.07 0.025 35 / 0.7);
+}
+.battle-torch-cup::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  right: 2px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(50% 100% at 50% 100%, oklch(0.95 0.17 72 / 0.9), transparent 70%);
+}
+
+/* Layered flame — outer licking body, mid orange shell, hot white core.
+   Each layer dances on its own timing so it reads as living flame, not a bulb. */
+.battle-torch-flame {
+  position: absolute;
+  bottom: 40px;
+  left: -12px;
+  width: 24px;
+  height: 42px;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.battle-flame-outer,
+.battle-flame-mid {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 48% 52% / 72% 72% 30% 34%;
+}
+.battle-flame-outer {
+  background: radial-gradient(
+    62% 70% at 50% 76%,
+    oklch(0.78 0.19 46),
+    oklch(0.6 0.18 36) 55%,
+    transparent 78%
+  );
+  filter: blur(2.6px);
+  box-shadow: 0 0 16px 3px oklch(0.93 0.17 74 / 0.45);
+  animation: battle-flame-dance 1.25s ease-in-out infinite;
+}
+.battle-flame-mid {
+  background: radial-gradient(
+    58% 66% at 50% 80%,
+    oklch(0.95 0.16 72) 0%,
+    oklch(0.88 0.2 56) 48%,
+    transparent 74%
+  );
+  filter: blur(1.1px);
+  mix-blend-mode: screen;
+  animation: battle-flame-dance 0.85s ease-in-out -0.3s infinite reverse;
+}
+.battle-flame-core {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 34%;
+  bottom: 4%;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 46% 54% / 62% 62% 40% 44%;
+  background: radial-gradient(
+    55% 60% at 50% 76%,
+    oklch(0.995 0.025 96),
+    oklch(0.97 0.07 84) 58%,
+    transparent 78%
+  );
+  animation: battle-flame-dance 0.55s ease-in-out -0.15s infinite;
+}
+@keyframes battle-flame-dance {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  20% {
+    transform: scale(1.06, 0.93) skewX(2.2deg);
+  }
+  40% {
+    transform: scale(0.95, 1.03) skewX(-1.6deg);
+  }
+  60% {
+    transform: scale(1.02, 0.97) skewX(1.2deg);
+  }
+  80% {
+    transform: scale(0.965, 1.06) skewX(-2deg);
+  }
+}
+
+.battle-torch-halo {
+  position: absolute;
+  bottom: -54px;
+  left: -124px;
+  width: 256px;
+  height: 226px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 64% 56% at 50% 48%,
+    oklch(0.94 0.14 74 / 0.3),
+    oklch(0.9 0.12 66 / 0.09) 54%,
+    transparent 78%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Spark embers drifting off the flame — only appear once the torch is lit. */
+.battle-torch-embers {
+  position: absolute;
+  bottom: 66px;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.battle-ember {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.995 0.05 92), oklch(0.9 0.19 62));
+  box-shadow: 0 0 7px oklch(0.95 0.19 66 / 0.85);
+  opacity: 0;
+  animation: battle-ember-rise var(--e-dur, 1.1s) ease-out var(--e-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes battle-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--e-x, 0px), calc(-1 * var(--e-rise, 48px))) scale(0.25);
+  }
+}
+
+/* ── #33 · the flame running the track ── */
+.battle-rail-runner {
+  position: absolute;
+  bottom: 24px;
+  width: 0;
+  height: 0;
+}
+.battle-rail-runner-flame {
+  position: absolute;
+  bottom: 0;
+  left: -14px;
+  width: 28px;
+  height: 44px;
+  will-change: transform;
+}
+.battle-rail-runner-wisp {
+  position: absolute;
+  bottom: 2px;
+  left: -40px;
+  width: 32px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(50% 80% at 30% 60%, oklch(0.85 0.13 58 / 0.35), transparent 74%);
+  filter: blur(6px);
+  animation: battle-wisp-pulse 1.1s ease-in-out infinite;
+}
+@keyframes battle-wisp-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-flame-outer,
+  .battle-flame-mid,
+  .battle-flame-core,
+  .battle-ember,
+  .battle-lamplight-flicker,
+  .battle-rail-runner-wisp {
+    animation: none !important;
+  }
+  .battle-torch-embers {
+    display: none;
+  }
+}
+
+/* ── #15 · desktop: pin the viewport and slide the panels sideways ── */
+@media (min-width: 768px) {
+  .battle-hscroll {
+    margin-top: 3.5rem;
+  }
+  .battle-hscroll-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .battle-hscroll-track {
+    flex-direction: row;
+    align-items: center;
+    gap: 5vw;
+    padding: 0 6vw 20svh;
+  }
+
+  .battle-hscroll-track > .battle-chapter {
+    flex: none;
+    width: 74vw;
+    max-width: 1180px;
+    min-height: 56svh;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+    align-items: center;
+    padding-block: 1.5rem;
+  }
+  /* undo the alternating vertical stack so board sits left, photo right */
+  .battle-hscroll-track > .battle-chapter:nth-child(2) .battle-story-depth {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .battle-hscroll-track > .battle-chapter:nth-child(2) .battle-photo-depth {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .battle-hscroll-track > .battle-panel:nth-child(even) {
+    transform: translateY(2vh);
+  }
+
+  .battle-panel-rewards {
+    max-width: none;
+    margin-inline: 0;
+    padding-block: 0;
+    scroll-margin-top: 3rem;
+  }
+  .battle-hscroll-track > .battle-panel-rewards {
+    flex: none;
+    width: 62vw;
+    max-width: 960px;
+    display: block;
+  }
+
+  .battle-rail {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .battle-heading-art {
+    width: min(80vw, 400px);
+  }
+  .battle-hscroll {
+    margin-top: 2rem;
+  }
+  /* Phones get the same pinned horizontal run as desktop with phone-sized
+     panels: the stacked chapter layout above (story over photo) stays intact,
+     each panel just rides sideways as the page scrolls. */
+  .battle-hscroll-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .battle-hscroll-track {
+    flex-direction: row;
+    align-items: center;
+    gap: 6vw;
+    padding: 0 6vw 20svh;
+  }
+  .battle-hscroll-track > .battle-chapter {
+    flex: none;
+    width: 88vw;
+    max-width: none;
+    min-height: 0;
+  }
+  .battle-hscroll-track > .battle-panel-rewards {
+    flex: none;
+    width: 94vw;
+    max-width: none;
+    display: block;
+    margin-inline: 0;
+    padding-block: 0;
+    scroll-margin-top: 3rem;
+  }
+  /* The rewards art carries ~10-15% transparent padding on its right/top/
+     bottom edges. Scaling about the left edge reclaims that dead space so the
+     painted board reads as large as the phone width allows, while the extra
+     bleed stays hidden inside the art's own transparent margin. */
+  .battle-panel-rewards .battle-rewards-art {
+    position: relative;
+    left: 1.2vw;
+    transform: scale(1.16);
+    transform-origin: left center;
+  }
+  .battle-rail {
+    opacity: 1;
+  }
+}
+
+/* Very short phones: keep photos tall but fall back to a tighter fit so the
+   board + photo still clear the rail inside the pinned viewport. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .battle-photo-window {
+    aspect-ratio: 3 / 2;
+  }
+  .battle-hscroll-track {
+    padding: 0 6vw 6rem;
+  }
+  .battle-chapter {
+    gap: 0.75rem;
+  }
+}
+
+/* Reduced motion keeps the plain stacked flow at every breakpoint: no pin, no
+   sideways translation, so every chapter stays reachable in normal document
+   order. */
+@media (prefers-reduced-motion: reduce) {
+  .battle-hscroll-pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+  .battle-hscroll-track {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 0 20px;
+  }
+  .battle-rail {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .battle-hscroll-track > .battle-chapter {
+    width: min(74vw, 1180px);
+    margin-inline: auto;
+  }
+  .battle-hscroll-track > .battle-panel-rewards {
+    width: min(62vw, 960px);
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .battle-hscroll-track {
+    gap: 2rem;
+  }
+  .battle-hscroll-track > .battle-chapter {
+    width: auto;
+  }
+  .battle-hscroll-track > .battle-panel-rewards {
+    width: auto;
+    max-width: none;
+    margin-inline: -0.5rem;
+    padding-block: 3rem 5rem;
+  }
+  .battle-panel-rewards .battle-rewards-art {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   HERO — living world ambience
+   Ambient loops live on INNER wrappers; Motion owns the OUTER scroll
+   transforms, so the two systems never write to the same `transform`.
+   Everything below is decorative and fully disabled for reduced motion.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Cloud bands drift horizontally — each layer its own direction and tempo,
+   so the sky never pulses in visible sync. */
+.hero-cloud-drift {
+  animation: hero-cloud-drift 54s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-cloud-drift {
+  from {
+    transform: translate3d(-2%, 0, 0);
+  }
+  to {
+    transform: translate3d(2.6%, 0, 0);
+  }
+}
+
+.hero-cloud-drift-reverse {
+  animation: hero-cloud-drift-reverse 68s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-cloud-drift-reverse {
+  from {
+    transform: translate3d(2.8%, 0, 0);
+  }
+  to {
+    transform: translate3d(-2.2%, 0, 0);
+  }
+}
+
+/* The airship floats: slow vertical bob with a whisper of yaw drift.
+   Multi-keyframe path avoids a mechanical ping-pong loop. */
+.hero-airship-bob {
+  animation: hero-airship-bob 9s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hero-airship-bob {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0) rotate(-0.5deg);
+  }
+  30% {
+    transform: translate3d(3px, 4px, 0) rotate(0.6deg);
+  }
+  55% {
+    transform: translate3d(-2px, -2px, 0) rotate(-0.2deg);
+  }
+  78% {
+    transform: translate3d(2px, 5px, 0) rotate(0.4deg);
+  }
+}
+
+/* The dragon keeps its pose and merely breathes in place. */
+.hero-dragon-float {
+  animation: hero-dragon-float 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hero-dragon-float {
+  0%,
+  100% {
+    transform: translate3d(0, -5px, 0) rotate(-1.1deg);
+  }
+  40% {
+    transform: translate3d(-3px, 4px, 0) rotate(1deg);
+  }
+  70% {
+    transform: translate3d(2px, -3px, 0) rotate(-0.4deg);
+  }
+}
+
+/* Desktop only: nudge the balloon and dragon idle loops a little quicker.
+   Reduced-motion still wins via the !important reset further down. */
+@media (min-width: 768px) {
+  .hero-airship-bob {
+    animation-duration: 7.4s;
+  }
+  .hero-dragon-float {
+    animation-duration: 5.4s;
+  }
+}
+
+/* Drifting motes — a bounded, lightweight DOM field (no canvas/WebGL). */
+.hero-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.99 0.05 92), oklch(0.88 0.14 76 / 0.2));
+  box-shadow: 0 0 6px oklch(0.94 0.13 82 / 0.5);
+  opacity: 0;
+  animation: hero-mote-drift var(--mote-dur, 18s) linear var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes hero-mote-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.7);
+  }
+  12% {
+    opacity: var(--mote-op, 0.4);
+  }
+  80% {
+    opacity: calc(var(--mote-op, 0.4) * 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mote-drift, 12px), calc(-1 * var(--mote-rise, 140px)), 0)
+      scale(1.05);
+  }
+}
+
+/* CTA — a restrained light sweep that traces the button's own silhouette
+   (the PNG is used as a mask, so the sheen never spills past the artwork).
+   Brief and periodic, never a permanent glow. */
+.hero-cta {
+  position: relative;
+}
+.hero-cta-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    104deg,
+    transparent 40%,
+    oklch(0.99 0.06 94 / 0.9) 50%,
+    transparent 60%
+  );
+  background-size: 260% 100%;
+  background-position: 135% 0;
+  -webkit-mask: var(--hero-cta-mask) center / 100% 100% no-repeat;
+  mask: var(--hero-cta-mask) center / 100% 100% no-repeat;
+  animation: hero-cta-sheen 8.5s ease-in-out infinite;
+}
+@keyframes hero-cta-sheen {
+  0% {
+    background-position: 135% 0;
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  16% {
+    background-position: -35% 0;
+    opacity: 0;
+  }
+  100% {
+    background-position: -35% 0;
+    opacity: 0;
+  }
+}
+
+/* Phones skip the mote field entirely; it is the least valuable motion. */
+@media (max-width: 767px) {
+  .hero-motes {
+    display: none;
+  }
+}
+
+/* Reduced motion: no continuous decoration, static composition preserved. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud-drift,
+  .hero-cloud-drift-reverse,
+  .hero-airship-bob,
+  .hero-dragon-float,
+  .hero-mote,
+  .hero-cta-sheen {
+    animation: none !important;
+  }
+  .hero-motes {
+    display: none;
+  }
+  .hero-cta-sheen {
+    opacity: 0 !important;
+  }
+}

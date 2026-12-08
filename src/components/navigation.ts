@@ -12,6 +12,8 @@ export const navigation: readonly NavigationItem[] = [
 export function pageFromPath(path: string): PageId {
   if (path.endsWith('/team.html')) return 'team';
   if (path.endsWith('/events.html')) return 'events';
+  if (path.endsWith('/events/analytrix.html')) return 'analytrix';
+  if (path.endsWith('/events/alumni.html')) return 'alumni';
   if (path.endsWith('/gallery.html')) return 'gallery';
   if (path.endsWith('/publication.html')) return 'publication';
   return 'home';

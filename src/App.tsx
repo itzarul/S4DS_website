@@ -6,6 +6,9 @@ import { CursorEffects } from './components/CursorEffects';
 import { Home } from './pages/Home/Home';
 import { Team } from './pages/Team/Team';
 import { Events } from './pages/Events/Events';
+import AnalytrixApp from './analytrix/App';
+import AlumniConnect from './pages/AlumniConnect';
+import './analytrix/index.css';
 import { Gallery } from './pages/Gallery/Gallery';
 import { Publication } from './pages/Publication/Publication';
 import { pageFromPath } from './components/navigation';
@@ -15,7 +18,7 @@ export function App() {
   const skipIntro = useRef(page !== 'home' || location.hash === '#contact');
   useLayoutEffect(() => {
     document.body.classList.toggle('blank-page', page !== 'home');
-    for (const id of ['team', 'events', 'gallery', 'publication'])
+    for (const id of ['team', 'events', 'analytrix', 'alumni', 'gallery', 'publication'])
       document.body.classList.toggle(`blank-page--${id}`, page === id);
     document.title =
       page === 'home'
@@ -60,13 +63,17 @@ export function App() {
           }
         }}
       >
-        <Navbar page={page} onNavigate={navigate} />
+        <Navbar page={page === 'analytrix' || page === 'alumni' ? 'events' : page} onNavigate={navigate} />
         {page === 'home' ? (
           <Home skipIntro={skipIntro.current} />
         ) : page === 'team' ? (
           <Team />
         ) : page === 'events' ? (
           <Events />
+        ) : page === 'analytrix' ? (
+          <div className="analytrix-page"><AnalytrixApp /></div>
+        ) : page === 'alumni' ? (
+          <AlumniConnect onNavigate={navigate} />
         ) : page === 'gallery' ? (
           <Gallery />
         ) : (
@@ -74,7 +81,7 @@ export function App() {
         )}
       </main>
       <PageTransition />
-      {(page === 'home' || page === 'team' || page === 'publication') && <CursorEffects />}
+      {(page === 'home' || page === 'team' || page === 'publication' || page === 'events' || page === 'gallery') && <CursorEffects />}
     </>
   );
 }
