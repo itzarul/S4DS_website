@@ -1,6 +1,6 @@
 ﻿// @ts-nocheck
-import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import {
   hodData,
   facultyInchargeData,
@@ -8,27 +8,16 @@ import {
   coreTeams,
   coreTeam2026_2027,
   coreTeam2025_2026,
-} from "../../data/team";
-import { Linkedin, Mail, Globe, ArrowUpRight, ChevronDown, Check } from "lucide-react";
+} from '../../data/team';
+import { Linkedin, Mail, Globe, ArrowUpRight, ChevronDown, Check } from 'lucide-react';
 
-function CornerBrackets({
-  className = "border-[#3585f6]",
-  size = "w-3.5 h-3.5",
-}) {
+function CornerBrackets({ className = 'border-[#3585f6]', size = 'w-3.5 h-3.5' }) {
   return (
     <>
-      <span
-        className={`absolute -top-1 -left-1 border-t-4 border-l-4 ${className} ${size}`}
-      />
-      <span
-        className={`absolute -top-1 -right-1 border-t-4 border-r-4 ${className} ${size}`}
-      />
-      <span
-        className={`absolute -bottom-1 -left-1 border-b-4 border-l-4 ${className} ${size}`}
-      />
-      <span
-        className={`absolute -bottom-1 -right-1 border-b-4 border-r-4 ${className} ${size}`}
-      />
+      <span className={`absolute -top-1 -left-1 border-t-4 border-l-4 ${className} ${size}`} />
+      <span className={`absolute -top-1 -right-1 border-t-4 border-r-4 ${className} ${size}`} />
+      <span className={`absolute -bottom-1 -left-1 border-b-4 border-l-4 ${className} ${size}`} />
+      <span className={`absolute -bottom-1 -right-1 border-b-4 border-r-4 ${className} ${size}`} />
     </>
   );
 }
@@ -85,7 +74,7 @@ const detailVariants = {
 };
 
 /* ---------------- Search matching (shared by every grid) ---------------- */
-const SEARCH_FIELDS = ["name", "codeName", "role", "designation", "nodeId", "bio"];
+const SEARCH_FIELDS = ['name', 'codeName', 'role', 'designation', 'nodeId', 'bio'];
 
 function matchesSearch(member, searchQuery) {
   if (!searchQuery) return true;
@@ -95,16 +84,16 @@ function matchesSearch(member, searchQuery) {
 
 /* ---------------- Reusable Member Profile Card ---------------- */
 const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits }) {
-  const nameParts = member.name ? member.name.split(" ") : [];
+  const nameParts = member.name ? member.name.split(' ') : [];
 
   return (
     <motion.div
       variants={cardVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, margin: '-50px' }}
       className={`relative w-full max-w-lg mx-auto group ${
-        !isMatch ? "opacity-25 blur-[1px]" : "opacity-100"
+        !isMatch ? 'opacity-25 blur-[1px]' : 'opacity-100'
       }`}
     >
       {/* Scroll-reveal shell: GSAP animates this element's transform, so the hover
@@ -127,7 +116,7 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
             </div>
             <div className="text-[8px] text-[#3585f6] leading-[1] font-bold text-right">
               <div>20</div>
-              <div>{yearDigits || "26"}</div>
+              <div>{yearDigits || '26'}</div>
             </div>
           </div>
         </div>
@@ -137,15 +126,12 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
           <div className="flex-1 flex flex-col justify-between">
             <div>
               {/* Audio Waveform */}
-              <motion.div variants={detailVariants} className="flex items-end gap-[2px] h-6 mb-3 opacity-80 card-detail">
-                {[
-                  4, 8, 6, 12, 16, 10, 14, 24, 18, 12, 8, 14, 10, 6, 4,
-                ].map((h, i) => (
-                  <div
-                    key={i}
-                    className="w-1 bg-[#3585f6]"
-                    style={{ height: `${h}px` }}
-                  />
+              <motion.div
+                variants={detailVariants}
+                className="flex items-end gap-[2px] h-6 mb-3 opacity-80 card-detail"
+              >
+                {[4, 8, 6, 12, 16, 10, 14, 24, 18, 12, 8, 14, 10, 6, 4].map((h, i) => (
+                  <div key={i} className="w-1 bg-[#3585f6]" style={{ height: `${h}px` }} />
                 ))}
                 <span className="text-[#3585f6] text-[8px] tracking-widest ml-1 hidden sm:inline-block">
                   .....
@@ -155,7 +141,7 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
               {/* Name */}
               <h2
                 className="text-2xl sm:text-3xl font-black uppercase leading-[1.1] tracking-tight text-white mb-2 team-display group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-300"
-                style={{ wordBreak: "break-word" }}
+                style={{ wordBreak: 'break-word' }}
               >
                 {nameParts.map((part, i) => (
                   <React.Fragment key={i}>
@@ -166,7 +152,10 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
               </h2>
 
               {/* Role & Bio */}
-              <motion.div variants={detailVariants} className="flex items-center gap-2 mb-1 border-t border-[#012f7c] pt-2 card-detail">
+              <motion.div
+                variants={detailVariants}
+                className="flex items-center gap-2 mb-1 border-t border-[#012f7c] pt-2 card-detail"
+              >
                 <span className="text-[9px] sm:text-[10px] text-[#3585f6] group-hover:drop-shadow-[0_0_5px_rgba(53,133,246,0.8)] transition-all duration-300 uppercase tracking-widest">
                   {member.role}
                 </span>
@@ -184,12 +173,18 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
                   </a>
                 )}
               </motion.div>
-              <motion.div variants={detailVariants} className="text-[7px] sm:text-[8px] text-zinc-400 uppercase tracking-widest card-detail">
+              <motion.div
+                variants={detailVariants}
+                className="text-[7px] sm:text-[8px] text-zinc-400 uppercase tracking-widest card-detail"
+              >
                 PEOPLE // PROGRESS // PURPOSE
               </motion.div>
 
               {/* Cyber line graphic */}
-              <motion.div variants={detailVariants} className="flex items-center gap-1 my-3 card-detail hidden sm:flex">
+              <motion.div
+                variants={detailVariants}
+                className="flex items-center gap-1 my-3 card-detail hidden sm:flex"
+              >
                 <div className="w-3 h-[2px] bg-[#3585f6] skew-x-[-30deg]"></div>
                 <div className="w-6 h-[2px] bg-[#3585f6] skew-x-[-30deg]"></div>
                 <div className="w-1.5 h-[2px] bg-[#3585f6] skew-x-[-30deg]"></div>
@@ -235,7 +230,10 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
         </div>
 
         {/* Bottom Bar */}
-        <motion.div variants={detailVariants} className="mt-3 sm:mt-4 pt-2 border-t border-[#012f7c] flex justify-between items-center text-[7px] sm:text-[8px] text-[#3585f6] uppercase tracking-widest font-bold relative z-10 card-detail">
+        <motion.div
+          variants={detailVariants}
+          className="mt-3 sm:mt-4 pt-2 border-t border-[#012f7c] flex justify-between items-center text-[7px] sm:text-[8px] text-[#3585f6] uppercase tracking-widest font-bold relative z-10 card-detail"
+        >
           <span>A BRIGHTER TOMORROW, TOGETHER.</span>
           <Globe className="w-3 h-3 opacity-80" />
         </motion.div>
@@ -245,23 +243,28 @@ const MemberCard = React.memo(function MemberCard({ member, isMatch, yearDigits 
 });
 
 /* ---------------- Precomputed Core Teams ---------------- */
-const executiveCoreMembers2026 = coreTeams["2026-2027"].map((member, idx) => ({
+const executiveCoreMembers2026 = coreTeams['2026-2027'].map((member, idx) => ({
   ...member,
-  codeName: `CORE_CMD_26_${String(idx + 1).padStart(2, "0")}`,
-  nodeId: `ID: CR26-${String(idx + 1).padStart(2, "0")}`,
-  accessLevel: idx < 2 ? "Root Level" : "Department Lead",
-  status: "ACTIVE",
+  codeName: `CORE_CMD_26_${String(idx + 1).padStart(2, '0')}`,
+  nodeId: `ID: CR26-${String(idx + 1).padStart(2, '0')}`,
+  accessLevel: idx < 2 ? 'Root Level' : 'Department Lead',
+  status: 'ACTIVE',
 }));
 
-const executiveCoreMembers2025 = coreTeams["2025-2026"].map((member, idx) => ({
+const executiveCoreMembers2025 = coreTeams['2025-2026'].map((member, idx) => ({
   ...member,
-  codeName: `CORE_CMD_25_${String(idx + 1).padStart(2, "0")}`,
-  nodeId: `ID: CR25-${String(idx + 1).padStart(2, "0")}`,
-  accessLevel: idx < 2 ? "Root Level" : "Department Lead",
-  status: "ALUMNI_CORE",
+  codeName: `CORE_CMD_25_${String(idx + 1).padStart(2, '0')}`,
+  nodeId: `ID: CR25-${String(idx + 1).padStart(2, '0')}`,
+  accessLevel: idx < 2 ? 'Root Level' : 'Department Lead',
+  status: 'ALUMNI_CORE',
 }));
 
-const CoreTeamGrid = React.memo(function CoreTeamGrid({ members, className, searchQuery, yearDigits }) {
+const CoreTeamGrid = React.memo(function CoreTeamGrid({
+  members,
+  className,
+  searchQuery,
+  yearDigits,
+}) {
   return (
     <div
       className={`team-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto ${className}`}
@@ -281,79 +284,79 @@ const CoreTeamGrid = React.memo(function CoreTeamGrid({ members, className, sear
 // Dropdown options
 const yearOptions = [
   {
-    id: "2026-2027",
-    label: "2026-2027 Core",
-    tag: "CURRENT ACTIVE TENURE",
+    id: '2026-2027',
+    label: '2026-2027 Core',
+    tag: 'CURRENT ACTIVE TENURE',
     count: coreTeam2026_2027.length,
-    status: "ACTIVE",
+    status: 'ACTIVE',
   },
   {
-    id: "2025-2026",
-    label: "2025-2026 Core",
-    tag: "PREVIOUS TENURE",
+    id: '2025-2026',
+    label: '2025-2026 Core',
+    tag: 'PREVIOUS TENURE',
     count: coreTeam2025_2026.length,
-    status: "ARCHIVE",
+    status: 'ARCHIVE',
   },
 ];
 
 // Level 1: Faculties (Remains identical for both years)
 const facultyMembers = [
   {
-    id: "fac-hod",
+    id: 'fac-hod',
     name: hodData.name,
-    codeName: "FAC_DIRECTOR_01",
-    role: "Head of Department",
+    codeName: 'FAC_DIRECTOR_01',
+    role: 'Head of Department',
     designation: hodData.designation,
     department: hodData.department,
-    image: hodData.image.startsWith("../../public")
-      ? hodData.image.replace("../../public", "")
+    image: hodData.image.startsWith('../../public')
+      ? hodData.image.replace('../../public', '')
       : hodData.image,
     bio: hodData.message,
     linkedin: hodData.linkedin,
     email: hodData.email,
-    nodeId: "ID: HOD-DS",
-    accessLevel: "Executive Oversight",
-    status: "ACTIVE",
+    nodeId: 'ID: HOD-DS',
+    accessLevel: 'Executive Oversight',
+    status: 'ACTIVE',
   },
   {
-    id: "fac-incharge",
+    id: 'fac-incharge',
     name: facultyInchargeData.name,
-    codeName: "FAC_MENTOR_02",
-    role: "Faculty Incharge",
+    codeName: 'FAC_MENTOR_02',
+    role: 'Faculty Incharge',
     designation: facultyInchargeData.designation,
     department: facultyInchargeData.department,
-    image: facultyInchargeData.image.startsWith("../../public")
-      ? facultyInchargeData.image.replace("../../public", "")
+    image: facultyInchargeData.image.startsWith('../../public')
+      ? facultyInchargeData.image.replace('../../public', '')
       : facultyInchargeData.image,
     bio: facultyInchargeData.message,
     linkedin: facultyInchargeData.linkedin,
     email: facultyInchargeData.email,
-    nodeId: "ID: FIC-DS",
-    accessLevel: "Chief Advisory",
-    status: "ACTIVE",
+    nodeId: 'ID: FIC-DS',
+    accessLevel: 'Chief Advisory',
+    status: 'ACTIVE',
   },
   {
-    id: "fac-branch-counsellor",
+    id: 'fac-branch-counsellor',
     name: branchCounsellorData.name,
-    codeName: "FAC_COUNSELLOR_03",
-    role: "Branch Counsellor",
+    codeName: 'FAC_COUNSELLOR_03',
+    role: 'Branch Counsellor',
     designation: branchCounsellorData.designation,
     department: branchCounsellorData.department,
-    image: branchCounsellorData.image?.startsWith("../../public")
-      ? branchCounsellorData.image.replace("../../public", "")
+    image: branchCounsellorData.image?.startsWith('../../public')
+      ? branchCounsellorData.image.replace('../../public', '')
       : branchCounsellorData.image,
     bio: branchCounsellorData.message,
     linkedin: branchCounsellorData.linkedin,
     email: branchCounsellorData.email,
-    nodeId: "ID: BC-DS",
-    accessLevel: "Advisory Core",
-    status: "ACTIVE",
+    nodeId: 'ID: BC-DS',
+    accessLevel: 'Advisory Core',
+    status: 'ACTIVE',
   },
 ];
 
 export function Team() {
-  const [searchQuery] = useState("");
-  const [selectedYear, setSelectedYear] = useState("2026-2027");
+  const [searchQuery] = useState('');
+  const [selectedYear, setSelectedYear] = useState('2026-2027');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -364,20 +367,18 @@ export function Team() {
         setDropdownOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const totalNodes =
     facultyMembers.length +
-    (selectedYear === "2026-2027"
+    (selectedYear === '2026-2027'
       ? executiveCoreMembers2026.length
       : executiveCoreMembers2025.length);
 
   return (
-    <div
-      className="min-h-screen bg-[#000000] text-slate-100 pt-24 pb-12 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden"
-    >
+    <div className="min-h-screen bg-[#000000] text-slate-100 pt-24 pb-12 px-4 sm:px-6 lg:px-8 team-primary font-light selection:bg-[#012f7c] selection:text-white relative overflow-hidden">
       {/* Background Image and Overlays */}
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0 opacity-85"
@@ -404,21 +405,6 @@ export function Team() {
               </div>
             </div>
 
-            {/* Center Pill Box */}
-            <div className="relative px-5 py-2 bg-[#000000] border border-[#3585f6] shadow-[0_0_15px_rgba(53,133,246,0.35)] shrink-0">
-              {/* Outer L-shaped corner brackets */}
-              <span className="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#3585f6]" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#3585f6]" />
-              <span className="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#3585f6]" />
-              <span className="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#3585f6]" />
-
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
-                <span className="text-white font-semibold">HARSH_SYS // COMMAND_DIRECTIVE</span>
-                <span className="w-1.5 h-1.5 bg-[#3585f6] shadow-[0_0_6px_#3585f6] inline-block" />
-              </div>
-            </div>
-
             {/* Right cyber guide line with terminal dot */}
             <div className="flex-1 flex items-center justify-start relative h-4">
               <div className="h-[1px] bg-[#3585f6] w-full relative">
@@ -429,12 +415,7 @@ export function Team() {
           </motion.div>
 
           {/* Heading: ORGANISING COMMITTEE & Year */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="show"
-            className="my-6"
-          >
+          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="my-6">
             {/* Primary Heading: Solid White with Deep Navy Bevel Shadow */}
             <motion.h1
               variants={fadeUp}
@@ -462,7 +443,7 @@ export function Team() {
 
               {/* Year in Vibrant Electric Blue */}
               <span className="text-4xl sm:text-6xl md:text-7xl font-black text-[#3585f6] tracking-tight drop-shadow-[0_0_25px_rgba(53,133,246,0.65)] font-mono">
-                {selectedYear === "2026-2027" ? "2026-27" : "2025-26"}
+                {selectedYear === '2026-2027' ? '2026-27' : '2025-26'}
               </span>
 
               {/* Right guide line + angled ticks */}
@@ -496,8 +477,8 @@ export function Team() {
               className="relative p-[1.5px] shadow-[0_0_25px_rgba(53,133,246,0.35)]"
               style={{
                 clipPath:
-                  "polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px)",
-                background: "#3585f6",
+                  'polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px)',
+                background: '#3585f6',
               }}
             >
               {/* Chamfered Inner Black Container */}
@@ -505,7 +486,7 @@ export function Team() {
                 className="relative bg-[#000000] px-6 py-5 sm:px-12 sm:py-6 text-center"
                 style={{
                   clipPath:
-                    "polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px)",
+                    'polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px)',
                 }}
               >
                 {/* Accent ticks inside bottom-left chamfer */}
@@ -594,7 +575,7 @@ export function Team() {
                   key={member.id}
                   member={member}
                   isMatch={isMatch}
-                  yearDigits={selectedYear.startsWith("2026") ? "26" : "25"}
+                  yearDigits={selectedYear.startsWith('2026') ? '26' : '25'}
                 />
               );
             })}
@@ -629,7 +610,8 @@ export function Team() {
                 variants={slideInLeft}
                 className="team-display text-lg sm:text-xl font-bold text-white uppercase tracking-widest px-6 py-2 bg-[#000000] border-2 border-[#3585f6] shadow-[0_0_20px_rgba(53,133,246,0.3)]"
               >
-                [ LEVEL 2 // EXECUTIVE CORE : {selectedYear === "2026-2027" ? "2026-27" : "2025-26"} ]
+                [ LEVEL 2 // EXECUTIVE CORE : {selectedYear === '2026-2027' ? '2026-27' : '2025-26'}{' '}
+                ]
               </motion.h2>
               <motion.div
                 variants={{
@@ -647,22 +629,22 @@ export function Team() {
               <div className="hidden sm:flex items-center bg-[#000000] border border-[#3585f6] p-1 shadow-[0_0_15px_rgba(53,133,246,0.25)]">
                 <button
                   type="button"
-                  onClick={() => setSelectedYear("2026-2027")}
+                  onClick={() => setSelectedYear('2026-2027')}
                   className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all cursor-pointer ${
-                    selectedYear === "2026-2027"
-                      ? "bg-[#3585f6] text-black shadow-[0_0_12px_rgba(53,133,246,0.6)]"
-                      : "text-zinc-400 hover:text-white hover:bg-[#012f7c]/40 border border-transparent"
+                    selectedYear === '2026-2027'
+                      ? 'bg-[#3585f6] text-black shadow-[0_0_12px_rgba(53,133,246,0.6)]'
+                      : 'text-zinc-400 hover:text-white hover:bg-[#012f7c]/40 border border-transparent'
                   }`}
                 >
                   2026-2027 CORE
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedYear("2025-2026")}
+                  onClick={() => setSelectedYear('2025-2026')}
                   className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all cursor-pointer ${
-                    selectedYear === "2025-2026"
-                      ? "bg-[#3585f6] text-black shadow-[0_0_12px_rgba(53,133,246,0.6)]"
-                      : "text-zinc-400 hover:text-white hover:bg-[#012f7c]/40 border border-transparent"
+                    selectedYear === '2025-2026'
+                      ? 'bg-[#3585f6] text-black shadow-[0_0_12px_rgba(53,133,246,0.6)]'
+                      : 'text-zinc-400 hover:text-white hover:bg-[#012f7c]/40 border border-transparent'
                   }`}
                 >
                   2025-2026 CORE
@@ -678,16 +660,21 @@ export function Team() {
                   aria-haspopup="listbox"
                   aria-expanded={dropdownOpen}
                 >
-                  <CornerBrackets className="border-[#3585f6] opacity-0 group-hover:opacity-100 transition-opacity" size="w-2.5 h-2.5" />
+                  <CornerBrackets
+                    className="border-[#3585f6] opacity-0 group-hover:opacity-100 transition-opacity"
+                    size="w-2.5 h-2.5"
+                  />
                   <div className="flex items-center gap-2">
-                    <span className={`w-2 h-2 rounded-full ${selectedYear === "2026-2027" ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-[#3585f6] shadow-[0_0_8px_#3585f6]"}`} />
+                    <span
+                      className={`w-2 h-2 rounded-full ${selectedYear === '2026-2027' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-[#3585f6] shadow-[0_0_8px_#3585f6]'}`}
+                    />
                     <span className="team-display text-xs text-white">
-                      {selectedYear === "2026-2027" ? "2026-2027 CORE" : "2025-2026 CORE"}
+                      {selectedYear === '2026-2027' ? '2026-2027 CORE' : '2025-2026 CORE'}
                     </span>
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 text-[#3585f6] transition-transform duration-300 ${
-                      dropdownOpen ? "rotate-180" : ""
+                      dropdownOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
@@ -714,8 +701,8 @@ export function Team() {
                           }}
                           className={`w-full text-left px-3 py-2.5 my-1 transition-all flex items-center justify-between border cursor-pointer ${
                             isSelected
-                              ? "bg-[#012f7c]/60 border-[#3585f6] text-white shadow-[0_0_12px_rgba(53,133,246,0.3)]"
-                              : "border-transparent hover:border-[#012f7c] hover:bg-[#012f7c]/20 text-zinc-300"
+                              ? 'bg-[#012f7c]/60 border-[#3585f6] text-white shadow-[0_0_12px_rgba(53,133,246,0.3)]'
+                              : 'border-transparent hover:border-[#012f7c] hover:bg-[#012f7c]/20 text-zinc-300'
                           }`}
                           role="option"
                           aria-selected={isSelected}
@@ -724,7 +711,7 @@ export function Team() {
                             <div className="flex items-center gap-2">
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${
-                                  isSelected ? "bg-[#3585f6]" : "bg-zinc-600"
+                                  isSelected ? 'bg-[#3585f6]' : 'bg-zinc-600'
                                 }`}
                               />
                               <span className="team-display text-xs font-bold tracking-wide uppercase">
@@ -749,9 +736,9 @@ export function Team() {
             <CoreTeamGrid
               members={executiveCoreMembers2026}
               className={`${
-                selectedYear === "2026-2027"
-                  ? "opacity-100 visible translate-y-0 relative z-10"
-                  : "opacity-0 invisible absolute top-0 left-0 right-0 -translate-y-4 pointer-events-none z-0"
+                selectedYear === '2026-2027'
+                  ? 'opacity-100 visible translate-y-0 relative z-10'
+                  : 'opacity-0 invisible absolute top-0 left-0 right-0 -translate-y-4 pointer-events-none z-0'
               }`}
               searchQuery={searchQuery}
               yearDigits="26"
@@ -761,9 +748,9 @@ export function Team() {
             <CoreTeamGrid
               members={executiveCoreMembers2025}
               className={`${
-                selectedYear === "2025-2026"
-                  ? "opacity-100 visible translate-y-0 relative z-10"
-                  : "opacity-0 invisible absolute top-0 left-0 right-0 translate-y-4 pointer-events-none z-0"
+                selectedYear === '2025-2026'
+                  ? 'opacity-100 visible translate-y-0 relative z-10'
+                  : 'opacity-0 invisible absolute top-0 left-0 right-0 translate-y-4 pointer-events-none z-0'
               }`}
               searchQuery={searchQuery}
               yearDigits="25"
