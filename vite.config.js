@@ -17,6 +17,7 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
+      input: { main: 'index.html', zephyr: 'zephyr.html' },
       output: {
         codeSplitting: {
           groups: [
