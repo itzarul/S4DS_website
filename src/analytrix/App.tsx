@@ -4,7 +4,9 @@ import HeroSection from './components/HeroSection';
 import ChapterSection from './components/ChapterSection';
 import LightboxModal from './components/LightboxModal';
 import AsciiEarth from './components/AsciiEarth';
+import ArchiveGallery from './components/ArchiveGallery';
 import { CHAPTER_01_DATA, CHAPTER_02_DATA } from './data/eventData';
+import { ANALYTRIX_2026_GALLERY } from './data/analytrix2026';
 import { GalleryItem } from './types';
 
 export default function App() {
@@ -14,7 +16,7 @@ export default function App() {
 
   // Handle intersection observer to highlight current timeline point in Navbar
   useEffect(() => {
-    const sections = ['hero', 'chapter-01', 'gallery-01', 'chapter-02', 'gallery-02'];
+    const sections = ['hero', 'chapter-01', 'gallery-01', 'chapter-02', 'gallery-02', 'gallery-03'];
     const handleScroll = () => {
       const scrollPos = window.scrollY + 200;
       for (const sectionId of sections) {
@@ -73,6 +75,12 @@ export default function App() {
           data={CHAPTER_02_DATA}
           gallerySectionId="gallery-02"
           onCardClick={(card) => handleOpenLightbox(card, CHAPTER_02_DATA.gallery)}
+        />
+
+        {/* FULL ANALYTRIX 2026 ARCHIVE: all 26 photos from the event */}
+        <ArchiveGallery
+          items={ANALYTRIX_2026_GALLERY}
+          onCardClick={(card) => handleOpenLightbox(card, ANALYTRIX_2026_GALLERY)}
         />
 
         {/* =========================================================================
