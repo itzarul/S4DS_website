@@ -1,9 +1,11 @@
 export type PageId = 'home' | 'team' | 'events' | 'analytrix' | 'alumni' | 'gallery' | 'publication';
 
 export interface NavigationItem {
-  id: PageId | 'contact';
+  id: PageId | 'contact' | 'zephyr';
   label: string;
   href: string;
+  /** Link to a separate HTML page, so the browser must load it in full. */
+  fullPage?: boolean;
 }
 
 export interface SceneController {

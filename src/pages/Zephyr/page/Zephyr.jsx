@@ -171,7 +171,7 @@ function EventRow({ ev, index }) {
                     {ev.name.toUpperCase()}
                   </div>
                   <div className="text-[10px] font-mono text-white/70">
-                    {CATEGORY_LABELS[ev.category].toUpperCase()} · ZEPHYR 2025
+                    {CATEGORY_LABELS[ev.category].toUpperCase()} · 2025 EDITION
                   </div>
                 </div>
               </div>
@@ -247,7 +247,7 @@ export default function Zephyr() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-mono mb-6"
           >
             <Radio className="w-3.5 h-3.5 animate-pulse" />
-            <span>TRANSMISSION LIVE · COSMIC GATEWAY</span>
+            <span>TRANSMISSION LIVE · SPECTRUM OF INNOVATION</span>
           </motion.div>
 
           <motion.h1
@@ -257,7 +257,7 @@ export default function Zephyr() {
             className="font-heading text-5xl sm:text-7xl md:text-8xl font-black tracking-tight zephyr-glitch"
           >
             <span className="text-gradient-primary">ZEPHYR</span>{' '}
-            <span className="text-gradient-gold">2025</span>
+            <span className="text-gradient-gold">2026</span>
           </motion.h1>
 
           <motion.p
@@ -266,7 +266,7 @@ export default function Zephyr() {
             transition={{ delay: 0.2 }}
             className="mt-4 text-zinc-300 text-lg sm:text-xl font-subheading tracking-wide"
           >
-            ✦ Cosmic Gateway ✦
+            ✦ Spectrum of Innovation ✦
           </motion.p>
 
           <motion.p
@@ -340,11 +340,11 @@ export default function Zephyr() {
                 <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-violet-600/30 to-cyan-500/20 blur-2xl animate-pulse-glow" />
                 <img
                   src="/zephyr/brochure-cover.jpg"
-                  alt="Zephyr 2025 — Cosmic Gateway official brochure cover"
+                  alt="Zephyr 2025 — Cosmic Gateway official brochure cover (last edition)"
                   className="relative w-56 sm:w-64 rounded-2xl border border-white/20 shadow-2xl shadow-violet-900/50"
                 />
                 <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-950/90 border border-amber-500/40 text-amber-300 whitespace-nowrap">
-                  OFFICIAL BROCHURE '25
+2025 EDITION BROCHURE
                 </span>
               </div>
             </motion.div>
@@ -428,7 +428,7 @@ export default function Zephyr() {
                     rel="noreferrer"
                     className="flex items-center gap-2.5 text-zinc-300 hover:text-white transition-colors"
                   >
-                    <Globe className="w-4 h-4 text-fuchsia-300" /> zephyr-techfest.dev
+                    <Globe className="w-4 h-4 text-fuchsia-300" /> zephyr-tech.in
                   </a>
                   <span className="flex items-center gap-2.5 text-zinc-400">
                     <BadgeCheck className="w-4 h-4 text-emerald-400" /> Organized by{' '}
@@ -450,8 +450,12 @@ export default function Zephyr() {
               Pick Your <span className="text-gradient-primary">Arena</span>
             </h2>
             <p className="text-zinc-400 text-sm mt-3 max-w-xl mx-auto">
-              {counts.all} events across five categories — tap any row for prize pool, team size,
-              entry fee and schedule.
+              {counts.all} events from the 2025 edition, across five categories — tap any row for
+              prize pool, team size, entry fee and schedule.
+            </p>
+            <p className="text-zinc-500 text-xs mt-3 max-w-xl mx-auto font-mono">
+              Fees, prizes and dates below are from Zephyr 2025. The Zephyr 2026 schedule lives on
+              zephyr-tech.in.
             </p>
           </div>
 
@@ -535,6 +539,10 @@ export default function Zephyr() {
             </div>
             <p className="text-center text-xs font-mono text-zinc-500 mt-6">
               Organized by {zephyrMeta.organizedBy} · {zephyrMeta.venue}
+            </p>
+            <p className="text-center text-xs font-mono text-zinc-600 mt-2">
+              Contacts listed are from the 2025 edition. For Zephyr 2026 help desks, see
+              zephyr-tech.in.
             </p>
           </motion.div>
         </section>

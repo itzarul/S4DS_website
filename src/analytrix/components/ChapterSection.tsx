@@ -202,13 +202,13 @@ export default function ChapterSection({
             <div className="flex items-center gap-2 text-xs font-mono-code text-zinc-500 uppercase tracking-widest">
               <span>{data.badge}</span>
               <span>•</span>
-              <span>9 PHOTOGRAPHS</span>
+              <span>{data.gallery.length} PHOTOGRAPHS</span>
             </div>
           </motion.div>
 
-          {/* Grid Layout: 3 Columns x 3 Rows = 9 photos on md/lg */}
+          {/* Grid layout: 3 columns on md/lg, all photos in the list */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-7">
-            {data.gallery.slice(0, 9).map((item, photoIdx) => (
+            {data.gallery.map((item, photoIdx) => (
               <motion.div
                 key={item.id}
                 id={`gallery-item-${item.id}`}

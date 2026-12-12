@@ -4,6 +4,7 @@ export const navigation: readonly NavigationItem[] = [
   { id: 'home', label: 'HOME', href: '/#home' },
   { id: 'team', label: 'TEAM', href: '/team.html' },
   { id: 'events', label: 'EVENTS', href: '/events.html' },
+  { id: 'zephyr', label: 'ZEPHYR', href: '/zephyr.html', fullPage: true },
   { id: 'gallery', label: 'GALLERY', href: '/gallery.html' },
   { id: 'publication', label: 'PUBLICATION', href: '/publication.html' },
   { id: 'contact', label: 'CONTACT', href: '/#contact' },
