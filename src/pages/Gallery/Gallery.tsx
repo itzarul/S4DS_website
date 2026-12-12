@@ -246,7 +246,7 @@ export function Gallery() {
                       />
                     )}
                     <span style={{ position: 'relative', zIndex: 1 }}>
-                      {album.title.replace('Zephyr 2026 - ', '')}
+                      {album.chipLabel ?? album.title}
                       <span className="gallery-chip-count">{albumCount(album.key)}</span>
                     </span>
                   </button>

@@ -15,6 +15,7 @@ export interface GalleryItem {
 export interface AlbumMeta {
   key: string;
   title: string;
+  chipLabel?: string;
   subtitle: string;
   category: string;
   date: string;
@@ -27,6 +28,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'clash_of_prompt',
     title: 'Clash of Prompt',
+    chipLabel: 'Clash',
     subtitle: 'AI Prompt Battle & GenAI Showdown',
     category: 'Prompt Battle',
     date: 'Even Sem 2026',
@@ -38,6 +40,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'analytrix_datathon',
     title: 'Analytrix: Datathon',
+    chipLabel: 'Datathon',
     subtitle: '24-Hour Intensive Data Science Sprint',
     category: 'Datathon',
     date: 'Even Sem 2026',
@@ -49,6 +52,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'analytrix_dataconclave',
     title: 'Analytrix: Data Conclave',
+    chipLabel: 'Conclave',
     subtitle: 'Industry Keynotes & Research Symposium',
     category: 'Conclave',
     date: 'Even Sem 2026',
@@ -71,6 +75,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'zephyr_day1',
     title: 'Zephyr 2026 - Day 1',
+    chipLabel: 'Day 1',
     subtitle: 'Inauguration & Tech Showcase',
     category: 'Zephyr',
     date: 'Day 1',
@@ -82,6 +87,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'zephyr_day2',
     title: 'Zephyr 2026 - Day 2',
+    chipLabel: 'Day 2',
     subtitle: 'Competitions & Campus Celebrations',
     category: 'Zephyr',
     date: 'Day 2',
@@ -93,6 +99,7 @@ export const ALBUMS: AlbumMeta[] = [
   {
     key: 'zephyr_day3',
     title: 'Zephyr 2026 - Day 3',
+    chipLabel: 'Day 3',
     subtitle: 'Grand Finale & Award Ceremony',
     category: 'Zephyr',
     date: 'Day 3',
@@ -826,9 +833,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     albumTitle: 'Alumni Meet',
     category: 'Alumni',
     image: '/assets/gallery/alumni_meet/photo_02.jpeg',
-    width: 1600,
-    height: 1066,
-    aspectRatio: 1.501,
+    width: 1066,
+    height: 1600,
+    aspectRatio: 0.666,
     caption: 'Alumni Meet 2026 · panel and reunion',
   },
   {
@@ -838,9 +845,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     albumTitle: 'Alumni Meet',
     category: 'Alumni',
     image: '/assets/gallery/alumni_meet/photo_03.jpeg',
-    width: 1600,
-    height: 1066,
-    aspectRatio: 1.501,
+    width: 1066,
+    height: 1600,
+    aspectRatio: 0.666,
     caption: 'Alumni Meet 2026 · panel and reunion',
   },
   {
