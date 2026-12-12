@@ -1,26 +1,28 @@
 ﻿// ============================================================
-// ZEPHYR 2025 — "Cosmic Gateway" | TCET's Annual Tech Fest
-// Data extracted from the official Zephyr 2025 brochure &
-// zephyr-techfest.dev. Fest organized by TSDW (est. 2004).
+// ZEPHYR 2026 — "Spectrum of Innovation" | TCET's Annual Tech Fest
+// Fest facts from the official 2026 site (zephyr-tech.in).
+// The event catalog below is the 2025 edition (Cosmic Gateway) and
+// is kept as an archive. Fest organized by TSDW (est. 2004).
 // Images can be dropped into /public/zephyr and referenced
 // via the optional `image` field on each event.
 // ============================================================
 
 export const zephyrMeta = {
-  edition: "Zephyr 2025",
-  theme: "Cosmic Gateway",
+  edition: "Zephyr 2026",
+  theme: "Spectrum of Innovation",
   organizedBy: "TSDW — Thakur Student Development Welfare",
-  dates: "25, 26 & 27 September 2025",
-  datesShort: "25–27 Sept 2025",
-  time: "10:00 AM – 4:00 PM",
+  dates: "29 September – 1 October 2026",
+  datesShort: "29 Sep – 1 Oct 2026",
   venue: "TCET Campus, Kandivali East, Mumbai",
   estYear: 2004,
+  chapters: 13,
+  competitions: 67,
   totalEvents: 58,
   instagram: "https://www.instagram.com/zephyr_tcet/",
-  website: "https://www.zephyr-techfest.dev/",
+  website: "https://www.zephyr-tech.in/",
   email: "technicalteamtsdw@gmail.com",
   about:
-    "Ever since it was first organized in 2004, Zephyr has been the most awaited event among the students of Thakur College of Engineering and Technology. This technical festival provides students a platform to enhance their technical skills — with workshops on in-demand technology, gaming tournaments and fun events. The theme of Zephyr '25 is Cosmic Gateway: a radiant portal shimmering with cosmic energy, opening the universe's doors to innovation and discovery.",
+    "Ever since it was first organised in 2004, Zephyr has been the most awaited event among the students of Thakur College of Engineering and Technology. The 2026 edition runs from 29 September to 1 October 2026 under the theme Spectrum of Innovation. Thirteen professional chapters of the college join the fest, with 67 competitions, workshops and gaming arenas. S4DS, TCET takes part as the AI and Data Science chapter.",
   // Drop fest photos here (public/zephyr/...) and they will render in the gallery strip.
   gallery: [],
 };
@@ -65,7 +67,7 @@ export const zephyrCategories = [
   },
 ];
 
-// ---------------- FULL EVENT CATALOG (from brochure) ----------------
+// ---------------- 2025 EDITION CATALOG (archive, from the 2025 brochure) ----------------
 // prize: null => "—" (certificates / goodies instead)
 export const zephyrEvents = [
   // ================= WORKSHOPS =================
@@ -162,8 +164,8 @@ export const zephyrAdvisors = [
 // Stats strip for the hero
 export const zephyrStats = [
   { value: "2004", label: "Running Since" },
-  { value: "58", label: "Events" },
+  { value: "13", label: "Chapters" },
   { value: "3", label: "Days" },
-  { value: "₹1.5L+", label: "Total Prize Pool" },
+  { value: "67", label: "Competitions" },
 ];
 

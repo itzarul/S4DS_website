@@ -59,6 +59,10 @@ export function Navbar({ page, onNavigate }: { page: PageId; onNavigate: (href: 
             onClick={(event) => {
               if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                 return;
+              if (item.fullPage) {
+                setOpen(false);
+                return;
+              }
               event.preventDefault();
               setOpen(false);
               onNavigate(item.href);

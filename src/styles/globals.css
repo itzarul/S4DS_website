@@ -7,6 +7,7 @@
 @import '../pages/Home/text/text-effects.css';
 @import './interactions.css';
 @import '../pages/Home/Footer/footer.css';
+@import './portal.css';
 @import '../pages/Events/events.css';
 @import './navigation.css';
 @source '../';
